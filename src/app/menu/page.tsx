@@ -8,7 +8,7 @@ import { getCategories, getMenuItems } from "@/lib/db";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Daftar Menu Digital - Rindang Teduh Warkop (NFC & QR Code)",
+  title: "Daftar Menu Digital (NFC & QR Code)",
   description:
     "Katalog menu resmi meja NFC & QR Code Rindang Teduh Warkop. Espresso robusta, matcha latte, indomie warkop, roti bakar, dan kudapan khas.",
 };

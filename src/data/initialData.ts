@@ -18,7 +18,6 @@ export const initialData: DatabaseStore = {
   "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.317548918237!2d106.8249673!3d-6.3529245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec3e5f2cf2e7%3A0x6b696f8c7df94676!2sPoliteknik%20Negeri%20Media%20Kreatif!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
   "mapsLinkUrl": "https://maps.app.goo.gl/yXfpphxU1FUZXYPr7",
   "instagramUrl": "https://www.instagram.com/rindangteduh_/",
-  "whatsappNumber": "+6281234567890",
   "operatingHours": {
     "weekday": "08:00 - 22:00 WIB",
     "weekend": "09:00 - 23:00 WIB",
@@ -1738,7 +1737,6 @@ export const initialData: DatabaseStore = {
     "fullName": "Agus (Owner)",
     "role": "OWNER",
     "isActive": true,
-    "password": "password123",
     "lastLoginAt": "2026-11-14T12:07:48.564Z"
   },
   {
@@ -1747,7 +1745,6 @@ export const initialData: DatabaseStore = {
     "fullName": "Muhammad Dailami (Manajemen)",
     "role": "MANAGEMENT",
     "isActive": true,
-    "password": "password123",
     "lastLoginAt": "2026-11-14T12:56:05.240Z"
   },
   {
@@ -1755,8 +1752,7 @@ export const initialData: DatabaseStore = {
     "email": "kasir@rindangteduh.com",
     "fullName": "Budi (Kasir Warkop)",
     "role": "CASHIER",
-    "isActive": true,
-    "password": "password123"
+    "isActive": true
   },
   {
     "id": "usr-dev",
@@ -1764,7 +1760,6 @@ export const initialData: DatabaseStore = {
     "fullName": "Hisyam (Developer)",
     "role": "DEVELOPER",
     "isActive": true,
-    "password": "password123",
     "lastLoginAt": "2026-11-16T07:25:13.375Z"
   }
 ],

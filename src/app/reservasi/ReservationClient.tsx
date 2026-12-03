@@ -34,13 +34,11 @@ export function ReservationClient({
   const [durationHours, setDurationHours] = useState<number>(
     rules.availableDurations[1] || rules.availableDurations[0] || 3
   );
-  const [guestCount, setGuestCount] = useState<number>(30);
-  const [customerName, setCustomerName] = useState<string>("Ahmad Rizky (Komunitas Sastra)");
-  const [customerPhone, setCustomerPhone] = useState<string>("+62 812-3456-7890");
-  const [customerNotes, setCustomerNotes] = useState<string>(
-    "Perlu 2 colokan listrik tambahan dan proyektor portable untuk presentasi."
-  );
-  const [privacyConsent, setPrivacyConsent] = useState<boolean>(true);
+  const [guestCount, setGuestCount] = useState<number>(rules.minGuests);
+  const [customerName, setCustomerName] = useState<string>("");
+  const [customerPhone, setCustomerPhone] = useState<string>("");
+  const [customerNotes, setCustomerNotes] = useState<string>("");
+  const [privacyConsent, setPrivacyConsent] = useState<boolean>(false);
 
   // Submission & feedback states
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -289,6 +287,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="date"
                         value={bookingDate}
                         onChange={(e) => setBookingDate(e.target.value)}
+                        min={todayStr}
                         className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-sm font-medium focus:ring-2 focus:ring-deep-forest focus:border-deep-forest min-h-[44px]"
                         required
                       />

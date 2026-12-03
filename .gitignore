@@ -20,6 +20,9 @@
 # Vercel Deployment
 .vercel
 
+# Local JSON data store (development fallback only)
+/data/store.json
+
 # Debug Logs
 npm-debug.log*
 yarn-debug.log*

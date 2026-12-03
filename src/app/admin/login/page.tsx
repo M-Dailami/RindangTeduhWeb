@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Shield, Lock, Mail, ArrowRight, AlertCircle, Coffee, Check } from "lucide-react";
+import { Lock, Mail, ArrowRight, AlertCircle, Coffee } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -11,20 +11,6 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Pre-configured staff accounts for quick testing
-  const demoAccounts = [
-    { label: "Agus (Owner)", email: "owner@rindangteduh.com", role: "OWNER" },
-    { label: "Dailami (Manajemen)", email: "dailami@rindangteduh.com", role: "MANAGEMENT" },
-    { label: "Budi (Kasir Warkop)", email: "kasir@rindangteduh.com", role: "CASHIER" },
-    { label: "Hisyam (Developer)", email: "developer@rindangteduh.com", role: "DEVELOPER" },
-  ];
-
-  const handleFillDemo = (demoEmail: string) => {
-    setEmail(demoEmail);
-    setPassword("password123");
-    setErrorMessage(null);
-  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,30 +137,6 @@ export default function AdminLoginPage() {
             <ArrowRight className="w-4 h-4 text-matcha-mist" />
           </button>
         </form>
-
-        {/* Demo Fast Login Switcher for Evaluator/Testing */}
-        <div className="pt-4 border-t border-moss/30 space-y-2.5">
-          <span className="text-[10px] uppercase font-bold tracking-wider text-moss block text-center">
-            Pilih Akun Demo (Uji Coba Hak Akses Cepat):
-          </span>
-          <div className="grid grid-cols-2 gap-2">
-            {demoAccounts.map((acc) => (
-              <button
-                key={acc.email}
-                type="button"
-                onClick={() => handleFillDemo(acc.email)}
-                className={`p-2 rounded border text-left transition-colors min-h-[44px] flex flex-col justify-center ${
-                  email === acc.email
-                    ? "bg-deep-forest border-matcha-mist text-matcha-mist"
-                    : "bg-forest-night/60 border-moss/30 text-warm-cream/80 hover:bg-forest-night hover:border-moss"
-                }`}
-              >
-                <span className="text-xs font-semibold leading-tight">{acc.label}</span>
-                <span className="text-[10px] text-moss/90 font-mono">pass: password123</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         <div className="text-center pt-2">
           <Link

@@ -1,0 +1,120 @@
+-- Rindang Teduh seed data generated from data/store.json.
+-- Run AFTER supabase/schema.sql.
+-- Staff accounts are NOT seeded here. Create them in Supabase Auth,
+-- then insert matching user_profiles rows (see README).
+
+insert into cafe_settings (
+  id, cafe_name, tagline, story_title, story_text, features, address,
+  maps_embed_url, maps_link_url, instagram_url, operating_hours,
+  hero_image_url, hero_caption_title, hero_caption_desc, updated_at
+) values (
+  1, 'Rindang Teduh Warkop', 'Teduh Bernaung, Hangat Berbincang', 'Lebih Dari Sekadar Tempat Duduk & Kopi', 'Rindang Teduh lahir dari kerinduan akan ruang santai yang bersahaja namun berkarakter. Di tengah kesibukan perkuliahan dan padatnya kota, kami menyediakan kanopi alami untuk bertukar pikiran, mengerjakan proyek kreatif, atau menikmati hangatnya obrolan bersama teman.',
+  '["🌿 Ruang Terbuka Hijau","☕ Kopi & Kudapan Lokal","📱 Akses Menu NFC & QR","👥 Area Diskusi Komunitas","🪑 Kapasitas Hingga 80 Kursi"]'::jsonb, 'Jl. Srengseng Sawah No.17, Jagakarsa (Kawasan Kampus Politeknik Negeri Media Kreatif), Jakarta Selatan 12640.',
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.317548918237!2d106.8249673!3d-6.3529245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec3e5f2cf2e7%3A0x6b696f8c7df94676!2sPoliteknik%20Negeri%20Media%20Kreatif!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid', 'https://maps.app.goo.gl/yXfpphxU1FUZXYPr7', 'https://www.instagram.com/rindangteduh_/',
+  '{"weekday":"08:00 - 22:00 WIB","weekend":"09:00 - 23:00 WIB","isOpenToday":true}'::jsonb,
+  '/images/rindang-teduh-hero.jpg', 'Suasana Teduh & Semilir Angin Senja', 'Dikelilingi pepohonan rindang dengan pencahayaan hangat saat malam tiba.',
+  '2026-11-14T10:39:39.663Z'
+) on conflict (id) do nothing;
+
+insert into menu_categories (id, name, slug, sort_order, is_active) values
+  ('cat-coffee-beans', 'Coffee Beans', 'coffee-beans', 1, true),
+  ('cat-special-drinks', 'Special Drinks', 'special-drinks', 2, true),
+  ('cat-snacks', 'Snacks', 'snacks', 3, true),
+  ('cat-makanan-utama', 'Makanan Utama', 'makanan-utama', 4, true)
+on conflict (id) do nothing;
+
+insert into menu_items (id, category_id, subcategory, name, description, price, image_url, is_available, is_featured, sort_order, badge, temp_options, updated_at) values
+  ('item-1', 'cat-coffee-beans', 'Latte', 'Aren Latte', '', 19000, '', true, true, 1, 'FAVORIT', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-2', 'cat-coffee-beans', 'Latte', 'Dirty Matcha Latte', '', 19000, '', true, false, 2, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-3', 'cat-coffee-beans', 'Latte', 'Cafe Latte', '', 18000, '', true, false, 3, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-4', 'cat-coffee-beans', 'Latte', 'Spanish Latte', '', 18000, '', true, false, 4, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-5', 'cat-coffee-beans', 'Latte', 'Cappucino', '', 18000, '', true, false, 5, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-6', 'cat-coffee-beans', 'Black', 'Americano', '', 16000, '', true, false, 6, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-7', 'cat-coffee-beans', 'Black', 'Espresso', '', 12000, '', true, false, 7, '', array['Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-8', 'cat-coffee-beans', 'Black', 'Add Extra Shoot', '', 6000, '', true, false, 8, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-9', 'cat-coffee-beans', 'Lain-lain', 'Nescafe, Liong, Kapal Api', '', 7000, '', true, false, 9, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-10', 'cat-coffee-beans', 'Lain-lain', 'Luwak White Coffee', '', 8000, '', true, false, 10, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-11', 'cat-coffee-beans', 'Lain-lain', 'Indocafe Coffeemix', '', 8000, '', true, false, 11, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-12', 'cat-coffee-beans', 'Lain-lain', 'ABC Mocca', '', 8000, '', true, false, 12, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-13', 'cat-coffee-beans', 'Lain-lain', 'ABC Klepon', '', 8000, '', true, false, 13, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-14', 'cat-coffee-beans', 'Lain-lain', 'Goodday Cappucino', '', 8000, '', true, false, 14, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-15', 'cat-coffee-beans', 'Lain-lain', 'Goodday Freeze', '', 8000, '', true, false, 15, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-16', 'cat-coffee-beans', 'Lain-lain', 'Chocolatos', '', 8000, '', true, false, 16, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-17', 'cat-coffee-beans', 'Lain-lain', 'Chocolatos Matcha', '', 8000, '', true, false, 17, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-18', 'cat-coffee-beans', 'Lain-lain', 'Beng Beng Drink', '', 8000, '', true, false, 18, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-19', 'cat-coffee-beans', 'Lain-lain', 'Milo', '', 8000, '', true, false, 19, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-20', 'cat-coffee-beans', 'Lain-lain', 'Ovaltine', '', 8000, '', true, false, 20, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-21', 'cat-coffee-beans', 'Lain-lain', 'Dancow', '', 10000, '', true, false, 21, '', array['Panas (Hot)', 'Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-22', 'cat-coffee-beans', 'Lain-lain', 'Nutrisari', '', 7000, '', true, false, 22, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-23', 'cat-coffee-beans', 'Lain-lain', 'Jahe', '', 7000, '', true, false, 23, '', array['Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-24', 'cat-coffee-beans', 'Lain-lain', 'Air Mineral', '', 5000, '', true, false, 24, '', array['Dingin (Es)', 'Normal']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-25', 'cat-special-drinks', 'Cheese Drink', 'Blueberry Cheese Drink', '', 11000, '', true, false, 25, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-26', 'cat-special-drinks', 'Cheese Drink', 'Strawberry Cheese Drink', '', 11000, '', true, false, 26, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-27', 'cat-special-drinks', 'Cheese Drink', 'Chocolate Cheese Drink', '', 11000, '', true, false, 27, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-28', 'cat-special-drinks', 'Yogurt Drink', 'Lychee Yogurt', '', 10000, '', true, false, 28, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-29', 'cat-special-drinks', 'Yogurt Drink', 'Strawberry Yogurt', '', 10000, '', true, false, 29, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-30', 'cat-special-drinks', 'Yogurt Drink', 'Mango Yogurt', '', 10000, '', true, false, 30, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-31', 'cat-special-drinks', 'Tea', 'Thai Tea', '', 10000, '', true, false, 31, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-32', 'cat-special-drinks', 'Tea', 'Teh Tarik', '', 8000, '', true, false, 32, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-33', 'cat-special-drinks', 'Tea', 'Lemon Tea', '', 8000, '', true, false, 33, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-34', 'cat-special-drinks', 'Tea', 'Lychee Tea', '', 8000, '', true, false, 34, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-35', 'cat-special-drinks', 'Tea', 'Teh Poci', '', 10000, '', true, false, 35, '', array['Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-36', 'cat-special-drinks', 'Tea', 'Teh Manis', '', 6000, '', true, false, 36, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-37', 'cat-special-drinks', 'Tea', 'Teh Tawar', '', 3000, '', true, false, 37, '', array['Dingin (Es)', 'Panas (Hot)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-38', 'cat-special-drinks', 'Soda', 'Soda Susu', '', 13000, '', true, false, 38, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-39', 'cat-special-drinks', 'Soda', 'Fanta Susu', '', 13000, '', true, false, 39, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-40', 'cat-special-drinks', 'Soda', 'Coffee Beer', '', 15000, '', true, false, 40, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-41', 'cat-special-drinks', 'Soda', 'Temulawak', '', 10000, '', true, false, 41, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-42', 'cat-special-drinks', 'Soda', 'Sarsaparilla', '', 10000, '', true, false, 42, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-43', 'cat-special-drinks', 'Soda', 'Banteng', '', 10000, '', true, false, 43, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-44', 'cat-special-drinks', 'Soda', 'Extra Joss', '', 8000, '', true, false, 44, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-45', 'cat-special-drinks', 'Soda', 'Kuku Bima', '', 7000, '', true, false, 45, '', array['Dingin (Es)']::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-46', 'cat-special-drinks', 'Soda', 'Extra Susu', '', 2000, '', true, false, 46, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-47', 'cat-snacks', 'Snack''s', 'French Fries', '', 10000, '', true, false, 47, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-48', 'cat-snacks', 'Snack''s', 'Otak-Otak', '', 9000, '', true, false, 48, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-49', 'cat-snacks', 'Snack''s', 'Cireng', '', 9000, '', true, false, 49, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-50', 'cat-snacks', 'Snack''s', 'Mixed Platter', '', 14000, '', true, false, 50, 'FAVORIT', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-51', 'cat-snacks', 'Snack''s', 'Tahu Bakso', '', 13000, '', true, false, 51, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-52', 'cat-snacks', 'Snack''s', 'Dimsum Chili Oil', '', 15000, '', true, false, 52, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-53', 'cat-snacks', 'Snack''s', 'Dimsum Kuah Creamy', '', 15000, '', true, false, 53, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-54', 'cat-snacks', 'Pancong', 'Pancong Ori', '', 10000, '', true, false, 54, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-55', 'cat-snacks', 'Pancong', 'Pancong Coklat', '', 12000, '', true, false, 55, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-56', 'cat-snacks', 'Pancong', 'Pancong Keju', '', 12000, '', true, false, 56, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-57', 'cat-snacks', 'Pancong', 'Pancong Coklat Keju', '', 14000, '', true, false, 57, 'FAVORIT', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-58', 'cat-snacks', 'Roti Bakar', 'Roti Bakar Coklat', '', 12000, '', true, false, 58, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-59', 'cat-snacks', 'Roti Bakar', 'Roti Bakar Keju', '', 12000, '', true, false, 59, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-60', 'cat-snacks', 'Roti Bakar', 'Roti Bakar Coklat Keju', '', 14000, '', true, false, 60, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-61', 'cat-snacks', 'Pisang Bakar', 'Pisang Bakar Coklat', '', 12000, '', true, false, 61, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-62', 'cat-snacks', 'Pisang Bakar', 'Pisang Bakar Keju', '', 12000, '', true, false, 62, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-63', 'cat-snacks', 'Pisang Bakar', 'Pisang Bakar Coklat Keju', '', 14000, '', true, false, 63, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-64', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Polos', '', 10000, '', true, false, 64, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-65', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Telur', '', 12000, '', true, false, 65, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-66', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Telur Sosis', '', 13000, '', true, false, 66, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-67', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Telur Keju', '', 13000, '', true, false, 67, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-68', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Spesial', '', 17000, '', true, true, 68, 'SPESIAL', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-69', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Double Polos', '', 14000, '', true, false, 69, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-70', 'cat-snacks', 'Mie Instant', 'Mi Rebus / Goreng Double Telur', '', 17000, '', true, false, 70, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-71', 'cat-makanan-utama', 'Nasi Goreng', 'Nasi Goreng Polos', '', 11000, '', true, false, 71, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-72', 'cat-makanan-utama', 'Nasi Goreng', 'Nasi Goreng Telur', '', 13000, '', true, false, 72, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-73', 'cat-makanan-utama', 'Nasi Goreng', 'Nasi Goreng Katsu', '', 16000, '', true, false, 73, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-74', 'cat-makanan-utama', 'Nasi Goreng', 'Nasi Goreng Combo', '', 16000, '', true, true, 74, 'TERLARIS', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-75', 'cat-makanan-utama', 'Kwetiau', 'Kwetiau Polos', '', 11000, '', true, false, 75, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-76', 'cat-makanan-utama', 'Kwetiau', 'Kwetiau Katsu', '', 15000, '', true, false, 76, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-77', 'cat-makanan-utama', 'Ayam Geprek', 'Ayam Geprek', '', 16000, '', true, false, 77, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-78', 'cat-makanan-utama', 'Spaghetti', 'Spaghetti Bolognaise Original', '', 15000, '', true, false, 78, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-79', 'cat-makanan-utama', 'Spaghetti', 'Spaghetti Bolognaise Katsu', '', 15000, '', true, false, 79, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-80', 'cat-makanan-utama', 'Spaghetti', 'Spaghetti Carbonara Original', '', 15000, '', true, false, 80, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-81', 'cat-makanan-utama', 'Spaghetti', 'Spaghetti Carbonara Katsu', '', 15000, '', true, false, 81, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-82', 'cat-makanan-utama', 'Rice Bowl', 'Nasi Telur', '', 10000, '', true, false, 82, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-83', 'cat-makanan-utama', 'Rice Bowl', 'Nasi Nugget Sosis', '', 14000, '', true, false, 83, '', array[]::text[], '2026-11-16T09:09:00.412Z'),
+  ('item-84', 'cat-makanan-utama', 'Rice Bowl', 'Nasi Combo', '', 16000, '', true, false, 84, '', array[]::text[], '2026-11-16T09:09:00.412Z')
+on conflict (id) do nothing;
+
+insert into reservation_rules (
+  id, is_booking_open, min_guests, max_guests, over_capacity_mode, over_capacity_note,
+  price_per_person, price_per_hour, base_fee, available_durations, available_time_slots, terms_and_conditions, updated_at
+) values (
+  1, true, 5, 80, 'WARNING', 'Kapasitas kursi melebihi batas standar (80 orang). Pengajuan tetap kami terima, tim kami akan mengonfirmasi kesiapan kursi tambahan & layout meja via DM Instagram.',
+  25000, 50000, 0,
+  array[2, 3, 4]::int[], array['10:00 WIB (Pagi)', '14:00 WIB (Siang/Sore)', '16:00 WIB (Sore)', '19:00 WIB (Malam)']::text[], array['1. Pengajuan reservasi wajib diajukan minimal H-2 sebelum kegiatan.', '2. Pembatalan tanpa biaya dapat dilakukan hingga H-1.', '3. Fasilitas mencakup area kursi terpusat, sound standar, dan akses colokan listrik.', '4. Dilarang membawa makanan berat dari luar tanpa izin pengelola.']::text[], '2026-11-14T10:39:39.668Z'
+) on conflict (id) do nothing;

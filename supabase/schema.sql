@@ -1,133 +1,161 @@
--- Skema Database PostgreSQL Supabase untuk Rindang Teduh Web Platform
--- PRD Versi 1.0 (Selaras dengan SRS & Zero-Cost Architecture)
+-- Rindang Teduh: Supabase schema for the Vercel deployment.
+-- Run this once in the Supabase SQL Editor on a fresh project.
+--
+-- WARNING: this script drops the existing application tables so the first
+-- deployment starts from a known state. Do not run it against a database
+-- that already holds production data without taking a backup first.
 
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+drop table if exists activity_logs cascade;
+drop table if exists reservations cascade;
+drop table if exists reservation_rules cascade;
+drop table if exists menu_items cascade;
+drop table if exists menu_categories cascade;
+drop table if exists cafe_settings cascade;
+drop table if exists user_profiles cascade;
+drop type if exists reservation_status_type cascade;
+drop type if exists over_capacity_mode_type cascade;
+drop type if exists user_role_type cascade;
+
+create extension if not exists "uuid-ossp";
 
 -- 1. ENUM TYPES
-CREATE TYPE user_role_type AS ENUM ('OWNER', 'MANAGEMENT', 'CASHIER', 'DEVELOPER');
-CREATE TYPE over_capacity_mode_type AS ENUM ('STRICT', 'WARNING');
-CREATE TYPE reservation_status_type AS ENUM ('PENDING', 'CONFIRMED', 'REJECTED', 'CANCELLED', 'COMPLETED');
+create type user_role_type as enum ('OWNER', 'MANAGEMENT', 'CASHIER', 'DEVELOPER');
+create type over_capacity_mode_type as enum ('STRICT', 'WARNING');
+create type reservation_status_type as enum ('PENDING', 'CONFIRMED', 'REJECTED', 'CANCELLED', 'COMPLETED');
 
--- 2. TABEL: user_profiles
-CREATE TABLE IF NOT EXISTS user_profiles (
-  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  full_name TEXT NOT NULL,
-  role user_role_type NOT NULL DEFAULT 'CASHIER',
-  is_active BOOLEAN NOT NULL DEFAULT TRUE,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- 2. STAFF PROFILES
+-- Accounts live in Supabase Auth (email + password handled by Supabase).
+-- Create the user in Authentication > Users, then insert a matching row here
+-- with the same id. Passwords are never stored in application tables.
+create table user_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text not null unique,
+  full_name text not null,
+  role user_role_type not null default 'CASHIER',
+  is_active boolean not null default true,
+  last_login_at timestamptz,
+  created_at timestamptz not null default now()
 );
 
--- 3. TABEL: cafe_settings (Single-row)
-CREATE TABLE IF NOT EXISTS cafe_settings (
-  id INT PRIMARY KEY DEFAULT 1,
-  cafe_name TEXT NOT NULL DEFAULT 'Rindang Teduh Warkop',
-  tagline TEXT NOT NULL DEFAULT 'Teduh Bernaung, Hangat Berbincang',
-  story_title TEXT NOT NULL DEFAULT 'Lebih Dari Sekadar Tempat Duduk & Kopi',
-  story_text TEXT NOT NULL,
-  features JSONB NOT NULL DEFAULT '[]'::jsonb,
-  address TEXT NOT NULL,
-  maps_embed_url TEXT,
-  maps_link_url TEXT,
-  instagram_url TEXT NOT NULL DEFAULT 'https://www.instagram.com/rindangteduh_/',
-  whatsapp_number TEXT NOT NULL DEFAULT '+6281234567890',
-  operating_hours JSONB NOT NULL,
-  hero_caption_title TEXT NOT NULL DEFAULT 'Suasana Teduh & Semilir Angin Senja',
-  hero_caption_desc TEXT NOT NULL DEFAULT 'Dikelilingi pepohonan rindang dengan pencahayaan hangat saat malam tiba.',
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT single_settings_row CHECK (id = 1)
+-- 3. CAFE SETTINGS (single row)
+create table cafe_settings (
+  id int primary key default 1,
+  cafe_name text not null default 'Rindang Teduh Warkop',
+  tagline text not null default 'Teduh Bernaung, Hangat Berbincang',
+  story_title text not null default 'Lebih Dari Sekadar Tempat Duduk & Kopi',
+  story_text text not null,
+  features jsonb not null default '[]'::jsonb,
+  address text not null,
+  maps_embed_url text,
+  maps_link_url text,
+  instagram_url text not null default 'https://www.instagram.com/rindangteduh_/',
+  operating_hours jsonb not null,
+  hero_image_url text,
+  hero_caption_title text not null default 'Suasana Teduh & Semilir Angin Senja',
+  hero_caption_desc text not null default 'Dikelilingi pepohonan rindang dengan pencahayaan hangat saat malam tiba.',
+  updated_at timestamptz not null default now(),
+  constraint single_settings_row check (id = 1)
 );
 
--- 4. TABEL: menu_categories
-CREATE TABLE IF NOT EXISTS menu_categories (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  name TEXT NOT NULL,
-  slug TEXT NOT NULL UNIQUE,
-  sort_order INT NOT NULL DEFAULT 1,
-  is_active BOOLEAN NOT NULL DEFAULT TRUE
+-- 4. MENU CATEGORIES
+create table menu_categories (
+  id text primary key,
+  name text not null,
+  slug text not null unique,
+  sort_order int not null default 1,
+  is_active boolean not null default true
 );
 
--- 5. TABEL: menu_items
-CREATE TABLE IF NOT EXISTS menu_items (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  category_id UUID NOT NULL REFERENCES menu_categories(id) ON DELETE CASCADE,
-  name TEXT NOT NULL,
-  description TEXT,
-  price INT NOT NULL DEFAULT 0,
-  image_url TEXT,
-  is_available BOOLEAN NOT NULL DEFAULT TRUE,
-  is_featured BOOLEAN NOT NULL DEFAULT FALSE,
-  sort_order INT NOT NULL DEFAULT 1,
-  badge TEXT,
-  temp_options TEXT[] DEFAULT ARRAY['Dingin (Es)', 'Panas (Hot)'],
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- 5. MENU ITEMS
+create table menu_items (
+  id text primary key,
+  category_id text not null references menu_categories(id) on delete cascade,
+  subcategory text not null default '',
+  name text not null,
+  description text not null default '',
+  price int not null default 0,
+  image_url text not null default '',
+  is_available boolean not null default true,
+  is_featured boolean not null default false,
+  sort_order int not null default 1,
+  badge text not null default '',
+  temp_options text[] not null default '{}',
+  updated_at timestamptz not null default now()
 );
 
--- 6. TABEL: reservation_rules (Single-row)
-CREATE TABLE IF NOT EXISTS reservation_rules (
-  id INT PRIMARY KEY DEFAULT 1,
-  is_booking_open BOOLEAN NOT NULL DEFAULT TRUE,
-  min_guests INT NOT NULL DEFAULT 5,
-  max_guests INT NOT NULL DEFAULT 80,
-  over_capacity_mode over_capacity_mode_type NOT NULL DEFAULT 'WARNING',
-  over_capacity_note TEXT NOT NULL,
-  price_per_person INT NOT NULL DEFAULT 25000,
-  price_per_hour INT NOT NULL DEFAULT 50000,
-  base_fee INT NOT NULL DEFAULT 0,
-  available_durations INT[] DEFAULT ARRAY[2, 3, 4],
-  available_time_slots TEXT[] DEFAULT ARRAY['10:00 WIB (Pagi)', '14:00 WIB (Siang/Sore)', '16:00 WIB (Sore)', '19:00 WIB (Malam)'],
-  terms_and_conditions TEXT[] DEFAULT ARRAY[
-    '1. Pengajuan reservasi wajib diajukan minimal H-2 sebelum kegiatan.',
-    '2. Pembatalan tanpa biaya dapat dilakukan hingga H-1.',
-    '3. Fasilitas mencakup area kursi terpusat, sound standar, dan akses colokan listrik.',
-    '4. Dilarang membawa makanan berat dari luar tanpa izin pengelola.'
-  ],
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT single_rules_row CHECK (id = 1)
+create index menu_items_category_id_idx on menu_items(category_id);
+create index menu_items_sort_order_idx on menu_items(sort_order);
+
+-- 6. RESERVATION RULES (single row)
+create table reservation_rules (
+  id int primary key default 1,
+  is_booking_open boolean not null default true,
+  min_guests int not null default 5,
+  max_guests int not null default 80,
+  over_capacity_mode over_capacity_mode_type not null default 'WARNING',
+  over_capacity_note text not null default '',
+  price_per_person int not null default 25000,
+  price_per_hour int not null default 50000,
+  base_fee int not null default 0,
+  available_durations int[] not null default '{2,3,4}',
+  available_time_slots text[] not null default '{}',
+  terms_and_conditions text[] not null default '{}',
+  updated_at timestamptz not null default now(),
+  constraint single_rules_row check (id = 1)
 );
 
--- 7. TABEL: reservations
-CREATE TABLE IF NOT EXISTS reservations (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  booking_code TEXT NOT NULL UNIQUE,
-  customer_name TEXT NOT NULL,
-  customer_phone TEXT NOT NULL,
-  booking_date DATE NOT NULL,
-  booking_time TEXT NOT NULL,
-  duration_hours INT NOT NULL DEFAULT 2,
-  guest_count INT NOT NULL DEFAULT 5,
-  estimated_price INT NOT NULL DEFAULT 0,
-  customer_notes TEXT,
-  status reservation_status_type NOT NULL DEFAULT 'PENDING',
-  privacy_consent BOOLEAN NOT NULL DEFAULT TRUE,
-  retention_until DATE DEFAULT (CURRENT_DATE + INTERVAL '1 year'),
-  processed_by TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- 7. RESERVATIONS
+create table reservations (
+  id text primary key,
+  booking_code text not null unique,
+  customer_name text not null,
+  customer_phone text not null,
+  booking_date date not null,
+  booking_time text not null,
+  duration_hours int not null default 2,
+  guest_count int not null default 5,
+  estimated_price int not null default 0,
+  customer_notes text not null default '',
+  status reservation_status_type not null default 'PENDING',
+  privacy_consent boolean not null default true,
+  retention_until date default (current_date + interval '1 year'),
+  processed_by text,
+  created_at timestamptz not null default now()
 );
 
--- 8. TABEL: activity_logs
-CREATE TABLE IF NOT EXISTS activity_logs (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  user_name TEXT NOT NULL,
-  user_role TEXT NOT NULL,
-  action_type TEXT NOT NULL,
-  description TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+create index reservations_created_at_idx on reservations(created_at desc);
+create index reservations_phone_created_idx on reservations(customer_phone, created_at desc);
+create index reservations_status_idx on reservations(status);
+
+-- 8. ACTIVITY LOGS
+create table activity_logs (
+  id text primary key,
+  user_id text,
+  user_name text not null,
+  user_role text not null,
+  action_type text not null,
+  description text not null,
+  ip_address text not null default '',
+  user_agent text not null default '',
+  created_at timestamptz not null default now()
 );
 
--- 9. ROW LEVEL SECURITY (RLS) POLICIES
-ALTER TABLE cafe_settings ENABLE ROW LEVEL SECURITY;
-ALTER TABLE menu_categories ENABLE ROW LEVEL SECURITY;
-ALTER TABLE menu_items ENABLE ROW LEVEL SECURITY;
-ALTER TABLE reservation_rules ENABLE ROW LEVEL SECURITY;
-ALTER TABLE reservations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE activity_logs ENABLE ROW LEVEL SECURITY;
+create index activity_logs_created_at_idx on activity_logs(created_at desc);
 
--- Publik hanya membaca menu, aturan, dan profil cafe
-CREATE POLICY "Public read cafe_settings" ON cafe_settings FOR SELECT USING (true);
-CREATE POLICY "Public read menu_categories" ON menu_categories FOR SELECT USING (is_active = true);
-CREATE POLICY "Public read menu_items" ON menu_items FOR SELECT USING (true);
-CREATE POLICY "Public read reservation_rules" ON reservation_rules FOR SELECT USING (true);
+-- 9. ROW LEVEL SECURITY
+-- The application talks to Supabase with the service role key from server
+-- routes only, and enforces permissions in the API layer. These policies are
+-- defense in depth if the anon key is ever used directly.
+alter table user_profiles enable row level security;
+alter table cafe_settings enable row level security;
+alter table menu_categories enable row level security;
+alter table menu_items enable row level security;
+alter table reservation_rules enable row level security;
+alter table reservations enable row level security;
+alter table activity_logs enable row level security;
 
--- Publik dapat membuat pengajuan reservasi baru
-CREATE POLICY "Public insert reservations" ON reservations FOR INSERT WITH CHECK (true);
+create policy "Public read cafe_settings" on cafe_settings for select using (true);
+create policy "Public read menu_categories" on menu_categories for select using (is_active = true);
+create policy "Public read menu_items" on menu_items for select using (true);
+create policy "Public read reservation_rules" on reservation_rules for select using (true);
+create policy "Public insert reservations" on reservations for insert with check (true);

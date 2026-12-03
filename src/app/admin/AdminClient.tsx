@@ -162,21 +162,19 @@ export function AdminClient({
     try {
       const res = await fetch(`/api/menu/${itemId}/toggle`, {
         method: "POST",
-        headers: {
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
-        },
       });
       const data = await res.json();
       if (data.success) {
         setItems((prev) =>
-          prev.map((i) => (i.id === itemId ? { ...i, isAvailable: !i.isAvailable } : i))
+          prev.map((i) => (i.id === itemId ? data.data : i))
         );
         showToast(
           `Stok menu berhasil diperbarui menjadi ${
-            !items.find((i) => i.id === itemId)?.isAvailable ? "Tersedia" : "Habis"
+            data.data.isAvailable ? "Tersedia" : "Habis"
           }.`
         );
+      } else {
+        showToast(data.error || "Gagal memperbarui stok.");
       }
     } catch {
       showToast("Gagal memperbarui stok.");
@@ -191,8 +189,6 @@ export function AdminClient({
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
         },
         body: JSON.stringify(settings),
       });
@@ -213,8 +209,6 @@ export function AdminClient({
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
         },
         body: JSON.stringify(rules),
       });
@@ -234,8 +228,6 @@ export function AdminClient({
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
         },
         body: JSON.stringify({ id, status }),
       });
@@ -263,8 +255,6 @@ export function AdminClient({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
         },
         body: JSON.stringify(itemData),
       });
@@ -295,10 +285,6 @@ export function AdminClient({
     try {
       const res = await fetch(`/api/menu?id=${id}`, {
         method: "DELETE",
-        headers: {
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
-        },
       });
       const data = await res.json();
       if (data.success) {
@@ -319,8 +305,6 @@ export function AdminClient({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
         },
         body: JSON.stringify({ name: newCategoryName.trim() }),
       });
@@ -341,10 +325,6 @@ export function AdminClient({
     try {
       const res = await fetch(`/api/categories?id=${id}`, {
         method: "DELETE",
-        headers: {
-          "x-actor-name": currentUser.fullName,
-          "x-actor-role": currentUser.role,
-        },
       });
       const data = await res.json();
       if (data.success) {
@@ -1411,18 +1391,6 @@ export function AdminClient({
                     type="url"
                     value={settings.instagramUrl}
                     onChange={(e) => setSettings({ ...settings, instagramUrl: e.target.value })}
-                    className="w-full px-3 py-2 border rounded text-xs min-h-[40px]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-muted-ink mb-1">
-                    Nomor WhatsApp Admin
-                  </label>
-                  <input
-                    type="text"
-                    value={settings.whatsappNumber}
-                    onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
                     className="w-full px-3 py-2 border rounded text-xs min-h-[40px]"
                   />
                 </div>

@@ -6,7 +6,6 @@ export interface UserProfile {
   fullName: string;
   role: UserRole;
   isActive: boolean;
-  password?: string;
   lastLoginAt?: string;
 }
 
@@ -38,7 +37,6 @@ export interface CafeSettings {
   mapsEmbedUrl: string;
   mapsLinkUrl: string;
   instagramUrl: string;
-  whatsappNumber: string;
   operatingHours: OperatingHours;
   heroImageUrl?: string;
   heroCaptionTitle: string;
@@ -122,6 +120,27 @@ export interface ActivityLog {
   ipAddress?: string;
   userAgent?: string;
   createdAt: string;
+}
+
+export interface ActivityInput {
+  userId?: string;
+  userName: string;
+  userRole: string;
+  actionType: string;
+  description: string;
+  ipAddress?: string;
+  userAgent?: string;
+}
+
+export interface NewReservationInput {
+  customerName: string;
+  customerPhone: string;
+  bookingDate: string;
+  bookingTime: string;
+  durationHours: number;
+  guestCount: number;
+  customerNotes?: string;
+  privacyConsent: boolean;
 }
 
 export interface DatabaseStore {

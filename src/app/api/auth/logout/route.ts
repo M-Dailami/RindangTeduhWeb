@@ -1,32 +1,25 @@
 import { NextResponse } from "next/server";
-import { logStaffLogout } from "@/lib/db";
+import { recordActivity } from "@/lib/db";
+import { requestMeta } from "@/lib/authz";
+import { getSessionFromRequest, SESSION_COOKIE } from "@/lib/session";
 
 export async function POST(request: Request) {
+  const { ipAddress, userAgent } = requestMeta(request);
+
   try {
-    const ipAddress =
-      request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
-    const userAgent = request.headers.get("user-agent") || "Browser";
+    const session = await getSessionFromRequest(request);
 
-    const sessionCookie = request.headers.get("cookie");
-    let userName = "Staf";
-    let userRole = "STAFF";
-
-    if (sessionCookie && sessionCookie.includes("rt_session=")) {
-      try {
-        const raw = sessionCookie
-          .split("rt_session=")[1]
-          .split(";")[0];
-        const parsed = JSON.parse(decodeURIComponent(raw));
-        if (parsed?.user) {
-          userName = parsed.user.fullName;
-          userRole = parsed.user.role;
-        }
-      } catch {
-        // ignore parse error
-      }
+    if (session) {
+      await recordActivity({
+        userId: session.user.id,
+        userName: session.user.fullName,
+        userRole: session.user.role,
+        actionType: "LOGOUT",
+        description: `Pengguna ${session.user.fullName} keluar dari sistem (logout).`,
+        ipAddress,
+        userAgent,
+      });
     }
-
-    await logStaffLogout(userName, userRole, ipAddress, userAgent);
 
     const response = NextResponse.json({
       success: true,
@@ -34,14 +27,18 @@ export async function POST(request: Request) {
     });
 
     response.cookies.set({
-      name: "rt_session",
+      name: SESSION_COOKIE,
       value: "",
-      maxAge: 0,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       path: "/",
+      maxAge: 0,
     });
 
     return response;
   } catch (error) {
+    console.error("Logout failed:", error);
     return NextResponse.json(
       { success: false, error: "Gagal memproses logout." },
       { status: 500 }

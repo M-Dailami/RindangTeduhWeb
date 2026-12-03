@@ -8,7 +8,7 @@ import { getReservationRules, getCafeSettings } from "@/lib/db";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Kalkulator & Pengajuan Reservasi - Rindang Teduh Warkop",
+  title: "Kalkulator & Pengajuan Reservasi",
   description:
     "Simulasikan biaya reservasi ruang kafe untuk rapat, diskusi, workshop, atau gathering komunitas secara transparan.",
 };

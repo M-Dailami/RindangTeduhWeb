@@ -1,10 +1,30 @@
 import { NextResponse } from "next/server";
-import { authenticateStaff } from "@/lib/db";
+import { loginStaff } from "@/lib/auth";
+import { requestMeta } from "@/lib/authz";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { createSession, sessionCookieOptions } from "@/lib/session";
 
 export async function POST(request: Request) {
+  const { ipAddress, userAgent } = requestMeta(request);
+  const limit = checkRateLimit(`login:${ipAddress}`, 10, 5 * 60 * 1000);
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Terlalu banyak percobaan login. Silakan coba lagi nanti.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = await request.json();
-    const { email, password } = body;
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const password = typeof body?.password === "string" ? body.password : "";
 
     if (!email || !password) {
       return NextResponse.json(
@@ -13,37 +33,29 @@ export async function POST(request: Request) {
       );
     }
 
-    const ipAddress =
-      request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
-    const userAgent = request.headers.get("user-agent") || "Browser";
+    const result = await loginStaff(email, password, ipAddress, userAgent);
 
-    const result = await authenticateStaff(email, password, ipAddress, userAgent);
-
-    if (!result.success || !result.session) {
+    if (!result.success) {
       return NextResponse.json(
-        { success: false, error: result.error || "Autentikasi gagal." },
+        { success: false, error: result.error },
         { status: 401 }
       );
     }
 
+    const session = await createSession(result.user);
     const response = NextResponse.json({
       success: true,
-      data: result.session,
+      data: { user: session.user, expiresAt: session.expiresAt },
     });
 
-    // Set HTTP-only session cookie expiring in 30 minutes (PRD-F-13)
     response.cookies.set({
-      name: "rt_session",
-      value: JSON.stringify(result.session),
-      httpOnly: false, // Accessible to client-side session listener
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 30 * 60, // 30 minutes
-      path: "/",
+      ...sessionCookieOptions(),
+      value: session.token,
     });
 
     return response;
   } catch (error) {
+    console.error("Login failed:", error);
     return NextResponse.json(
       { success: false, error: "Terjadi kesalahan server saat login." },
       { status: 500 }

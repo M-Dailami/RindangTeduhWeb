@@ -1,16 +1,37 @@
 import { NextResponse } from "next/server";
 import {
-  getReservations,
   createReservation,
+  getReservations,
   updateReservationStatus,
 } from "@/lib/db";
-import { ReservationStatus } from "@/types";
+import { RateLimitError, StorageNotConfiguredError, ValidationError } from "@/lib/errors";
+import { checkRateLimit } from "@/lib/rateLimit";
+import {
+  STAFF_ROLES,
+  requestMeta,
+  requireSession,
+} from "@/lib/authz";
+import type { ReservationStatus } from "@/types";
 
-export async function GET() {
+export const dynamic = "force-dynamic";
+
+const VALID_STATUSES: ReservationStatus[] = [
+  "PENDING",
+  "CONFIRMED",
+  "REJECTED",
+  "CANCELLED",
+  "COMPLETED",
+];
+
+export async function GET(request: Request) {
+  const guard = await requireSession(request, STAFF_ROLES);
+  if (guard.response) return guard.response;
+
   try {
     const reservations = await getReservations();
     return NextResponse.json({ success: true, data: reservations });
-  } catch {
+  } catch (error) {
+    console.error("Load reservations failed:", error);
     return NextResponse.json(
       { success: false, error: "Gagal memuat data reservasi." },
       { status: 500 }
@@ -19,25 +40,39 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const { ipAddress, userAgent } = requestMeta(request);
+  const limit = checkRateLimit(`reservation:${ipAddress}`, 5, 10 * 60 * 1000);
+
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Terlalu banyak pengajuan. Silakan coba lagi beberapa menit lagi.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = await request.json();
-    const ipAddress =
-      request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
-    const userAgent = request.headers.get("user-agent") || "Visitor";
 
     if (
-      !body.customerName ||
-      !body.customerPhone ||
-      !body.bookingDate ||
-      !body.bookingTime ||
-      !body.durationHours ||
-      !body.guestCount ||
-      !body.privacyConsent
+      !body?.customerName ||
+      !body?.customerPhone ||
+      !body?.bookingDate ||
+      !body?.bookingTime ||
+      !body?.durationHours ||
+      !body?.guestCount ||
+      !body?.privacyConsent
     ) {
       return NextResponse.json(
         {
           success: false,
-          error: "Mohon lengkapi seluruh kolom formulir dan centang persetujuan privasi.",
+          error:
+            "Mohon lengkapi seluruh kolom formulir dan centang persetujuan privasi.",
         },
         { status: 400 }
       );
@@ -45,13 +80,16 @@ export async function POST(request: Request) {
 
     const created = await createReservation(
       {
-        customerName: body.customerName,
-        customerPhone: body.customerPhone,
-        bookingDate: body.bookingDate,
-        bookingTime: body.bookingTime,
+        customerName: String(body.customerName).trim(),
+        customerPhone: String(body.customerPhone).trim(),
+        bookingDate: String(body.bookingDate),
+        bookingTime: String(body.bookingTime),
         durationHours: Number(body.durationHours),
         guestCount: Number(body.guestCount),
-        customerNotes: body.customerNotes,
+        customerNotes:
+          typeof body.customerNotes === "string"
+            ? body.customerNotes.trim()
+            : "",
         privacyConsent: Boolean(body.privacyConsent),
       },
       ipAddress,
@@ -59,7 +97,26 @@ export async function POST(request: Request) {
     );
 
     return NextResponse.json({ success: true, data: created });
-  } catch {
+  } catch (error: any) {
+    if (error instanceof ValidationError || error?.name === "ValidationError") {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 400 }
+      );
+    }
+    if (error instanceof RateLimitError || error?.name === "RateLimitError") {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 429 }
+      );
+    }
+    if (error instanceof StorageNotConfiguredError || error?.name === "StorageNotConfiguredError") {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 503 }
+      );
+    }
+    console.error("Create reservation failed:", error);
     return NextResponse.json(
       { success: false, error: "Gagal menyimpan pengajuan reservasi." },
       { status: 500 }
@@ -68,26 +125,32 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const guard = await requireSession(request, STAFF_ROLES);
+  if (guard.response) return guard.response;
+
   try {
     const body = await request.json();
-    const actorName = request.headers.get("x-actor-name") || "Admin";
-    const actorRole = request.headers.get("x-actor-role") || "MANAGEMENT";
-    const ipAddress =
-      request.headers.get("x-forwarded-for")?.split(",")[0] || "127.0.0.1";
-    const userAgent = request.headers.get("user-agent") || "Browser";
+    const { ipAddress, userAgent } = requestMeta(request);
 
-    if (!body.id || !body.status) {
+    if (!body?.id || !body?.status) {
       return NextResponse.json(
         { success: false, error: "ID dan status reservasi wajib disertakan." },
         { status: 400 }
       );
     }
 
+    if (!VALID_STATUSES.includes(body.status)) {
+      return NextResponse.json(
+        { success: false, error: "Status reservasi tidak valid." },
+        { status: 400 }
+      );
+    }
+
     const updated = await updateReservationStatus(
-      body.id,
+      String(body.id),
       body.status as ReservationStatus,
-      actorName,
-      actorRole,
+      guard.session.user.fullName,
+      guard.session.user.role,
       ipAddress,
       userAgent
     );
@@ -100,7 +163,14 @@ export async function PATCH(request: Request) {
     }
 
     return NextResponse.json({ success: true, data: updated });
-  } catch {
+  } catch (error: any) {
+    if (error instanceof StorageNotConfiguredError || error?.name === "StorageNotConfiguredError") {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 503 }
+      );
+    }
+    console.error("Update reservation status failed:", error);
     return NextResponse.json(
       { success: false, error: "Gagal memperbarui status reservasi." },
       { status: 500 }

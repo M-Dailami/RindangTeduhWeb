@@ -10,35 +10,32 @@ import {
   getReservations,
   getActivityLogs,
 } from "@/lib/db";
-import { AuthSession } from "@/types";
+import { OWNER_ROLES } from "@/lib/authz";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
+import type { ActivityLog } from "@/types";
 
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Panel CMS Admin - Rindang Teduh Warkop",
+  title: "Panel CMS Admin",
   description:
     "Dashboard pengelola internal untuk manajemen menu, pemrosesan reservasi, dan aturan dinamis.",
 };
 
 export default async function AdminPage() {
   const cookieStore = cookies();
-  const sessionCookie = cookieStore.get("rt_session");
-
-  let session: AuthSession | null = null;
-  if (sessionCookie?.value) {
-    try {
-      session = JSON.parse(decodeURIComponent(sessionCookie.value));
-      if (!session || !session.expiresAt || Date.now() > session.expiresAt) {
-        session = null;
-      }
-    } catch {
-      session = null;
-    }
-  }
+  const session = await verifySessionToken(
+    cookieStore.get(SESSION_COOKIE)?.value
+  );
 
   if (!session) {
     redirect("/admin/login");
   }
+
+  const canViewLogs = OWNER_ROLES.includes(session.user.role);
+  const logsPromise: Promise<ActivityLog[]> = canViewLogs
+    ? getActivityLogs()
+    : Promise.resolve([]);
 
   const [settings, categories, items, rules, reservations, logs] =
     await Promise.all([
@@ -47,7 +44,7 @@ export default async function AdminPage() {
       getMenuItems(),
       getReservationRules(),
       getReservations(),
-      getActivityLogs(),
+      logsPromise,
     ]);
 
   return (
