@@ -1,20 +1,19 @@
 import React from "react";
 import Link from "next/link";
-import { Coffee, Lock } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { Lock } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#080F0C] border-t border-canopy text-warm-cream/80 py-14">
+    <footer className="glass-footer text-warm-cream/80 py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
           {/* Brand & Identity */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-deep-forest border border-moss/60 flex items-center justify-center text-matcha-mist">
-                <Coffee className="w-4 h-4" aria-hidden="true" />
-              </div>
+              <BrandLogo className="size-12" />
               <div>
-                <span className="font-serif tracking-widest text-lg font-bold text-warm-cream uppercase block">
+                <span className="tracking-widest text-lg font-bold text-warm-cream uppercase block">
                   Rindang Teduh Warkop
                 </span>
                 <span className="text-xs text-moss tracking-wider uppercase">
@@ -44,7 +43,7 @@ export function Footer() {
                   href="/"
                   className="hover:text-matcha-mist transition-colors inline-block py-1"
                 >
-                  Profil Kafe (/)
+                  Profil kafe
                 </Link>
               </li>
               <li>
@@ -52,7 +51,7 @@ export function Footer() {
                   href="/menu"
                   className="hover:text-matcha-mist transition-colors inline-block py-1"
                 >
-                  Daftar Menu Digital (/menu)
+                  Daftar menu
                 </Link>
               </li>
               <li>
@@ -60,7 +59,7 @@ export function Footer() {
                   href="/reservasi"
                   className="hover:text-matcha-mist transition-colors inline-block py-1"
                 >
-                  Kalkulator Reservasi (/reservasi)
+                  Kalkulator reservasi
                 </Link>
               </li>
               <li>
@@ -93,7 +92,7 @@ export function Footer() {
                   className="text-moss/60 hover:text-matcha-mist transition-colors inline-flex items-center gap-1.5 py-1 text-xs"
                 >
                   <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Portal Staf (/admin/login)</span>
+                  <span>Masuk staf</span>
                 </Link>
               </li>
             </ul>

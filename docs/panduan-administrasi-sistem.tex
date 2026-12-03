@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[margin=2.4cm,headheight=15pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{parskip}
+
+% Warna tema
+\definecolor{ForestNight}{HTML}{0E1B16}
+\definecolor{DeepForest}{HTML}{1B4332}
+\definecolor{MossGreen}{HTML}{40916C}
+\definecolor{WarmCream}{HTML}{F7F4EC}
+\definecolor{MutedInk}{HTML}{4A5550}
+\definecolor{CodeBg}{HTML}{F4F6F5}
+\definecolor{CodeBorder}{HTML}{CFD8D3}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=DeepForest,
+  urlcolor=MossGreen,
+  pdftitle={Panduan Administrasi Sistem Rindang Teduh Warkop},
+  pdfauthor={Rindang Teduh Engineering}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=0.6em,
+  xrightmargin=0.6em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{MutedInk}{Rindang Teduh Warkop --- Panduan Administrasi Sistem}}
+\fancyhead[R]{\small\textcolor{MutedInk}{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{DeepForest}}
+  {\chaptername\ \thechapter}{12pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{DeepForest}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{ForestNight}}{\thesubsection}{1em}{}
+
+\newtcolorbox{catatanbox}[1][Catatan Operasional]{
+  colback=WarmCream,
+  colframe=DeepForest,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt
+}
+
+\newtcolorbox{peringatanbox}[1][Peringatan Keamanan]{
+  colback=red!5!white,
+  colframe=red!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\color{MossGreen}\rule{\linewidth}{1.5pt}}\par
+  \vspace{0.8cm}
+  {\Huge\bfseries\color{DeepForest}
+    PANDUAN ADMINISTRASI SISTEM\par
+    \vspace{0.35cm}
+    PLATFORM WEB RINDANG TEDUH WARKOP\par}
+  \vspace{0.6cm}
+  {\Large\color{MutedInk}
+    Arsitektur, Basis Data Supabase, Otorisasi RBAC, Keamanan, Deployment Vercel, dan Pemeliharaan\par}
+  \vspace{0.8cm}
+  {\color{MossGreen}\rule{\linewidth}{1.5pt}}\par
+  \vspace{2cm}
+
+  \begin{tcolorbox}[colback=WarmCream,colframe=CodeBorder,width=0.88\textwidth,arc=4pt]
+    \textbf{Tumpukan Teknologi Utama:}
+    \begin{itemize}[leftmargin=1.5em,nosep]
+      \item Framework: Next.js 14.2.18 (App Router, React 18, TypeScript)
+      \item Styling: Tailwind CSS 3.4
+      \item Hosting: Vercel (Serverless + ISR \textit{On-Demand Revalidation})
+      \item Basis Data \& Autentikasi: Supabase PostgreSQL + Supabase Auth
+      \item Sesi: Cookie \texttt{httpOnly} bertanda tangan HMAC-SHA256 (Web Crypto API)
+    \end{itemize}
+  \end{tcolorbox}
+
+  \vfill
+  {\large
+    Versi Dokumen: 1.0 --- Desember 2026\par
+    \vspace{0.15cm}
+    Ditujukan untuk Administrator Sistem, Pengembang, dan Pemilik Teknis\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ============================================================
+\chapter{Arsitektur Sistem dan Alur Data}
+% ============================================================
+
+\section{Gambaran Umum Arsitektur}
+Aplikasi web Rindang Teduh dibangun untuk berjalan di atas platform \textit{serverless} \textbf{Vercel} dengan sistem penyimpanan terpusat di \textbf{Supabase PostgreSQL}. Karena sistem berkas (\textit{filesystem}) pada fungsi serverless produksi bersifat \textit{read-only} dan tidak persisten, seluruh penyimpanan data produksi menggunakan Supabase melalui \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} yang hanya berjalan di sisi server.
+
+\subsection{Mekanisme Pemilihan Penyimpanan (\texttt{src/lib/db.ts})}
+Modul perute penyimpanan (\texttt{src/lib/db.ts}) memilih implementasi basis data secara otomatis berdasarkan konfigurasi lingkungan:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Mode Produksi / Supabase (\texttt{src/lib/db-supabase.ts}):} Aktif otomatis apabila \texttt{NEXT\_PUBLIC\_SUPABASE\_URL} dan \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} terisi (ditandai oleh flag \texttt{isSupabaseAdminConfigured}). Mode ini juga dipakai di lingkungan pengembangan lokal bila kedua variabel tersebut disetel.
+  \item \textbf{Mode Pengembangan Lokal (\texttt{src/lib/db-local.ts}):} Digunakan sebagai \textit{fallback} hanya saat kunci Supabase kosong. Data dibaca dan ditulis ke berkas \texttt{data/store.json} (yang diabaikan oleh Git melalui \texttt{.gitignore}) dengan data awal dari \texttt{src/data/initialData.ts}.
+\end{itemize}
+
+\begin{peringatanbox}[Proteksi Penulisan Disk Lokal di Produksi]
+  Fungsi \texttt{assertWritable()} di \texttt{src/lib/db-local.ts} memblokir seluruh operasi tulis apabila \texttt{NODE\_ENV === "production"} dan Supabase belum dikonfigurasi, lalu melempar \texttt{StorageNotConfiguredError} (HTTP \texttt{503}). Pengaturan \texttt{ALLOW\_LOCAL\_STORE\_WRITES=true} hanya boleh dipakai untuk pengujian \texttt{npm start} di komputer lokal, \textbf{bukan} di Vercel.
+\end{peringatanbox}
+
+\section{Strategi Rendering dan Cache (ISR)}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Halaman Publik (\texttt{/}, \texttt{/menu}, \texttt{/reservasi}):} Menggunakan \textit{Incremental Static Regeneration} (ISR) dengan \texttt{export const revalidate = 3600;} (cache 1 jam). Setiap operasi perubahan data pada CMS (\texttt{db-supabase.ts}) memanggil \texttt{triggerCacheRevalidation()} yang menjalankan \texttt{revalidatePath} untuk \texttt{/}, \texttt{/menu}, \texttt{/reservasi}, dan \texttt{/admin} agar pembaruan segera terlihat tanpa menunggu 1 jam.
+  \item \textbf{Halaman Admin (\texttt{/admin}):} Menggunakan \texttt{export const revalidate = 0;} dan memeriksa cookie sesi secara dinamis di server.
+  \item \textbf{Seluruh Route API (\texttt{/api/*}):} Dikonfigurasi dengan \texttt{export const dynamic = "force-dynamic";} agar tidak pernah di-cache secara statis.
+\end{itemize}
+
+% ============================================================
+\chapter{Provisioning dan Skema Basis Data Supabase}
+% ============================================================
+
+\section{Pembuatan Proyek Supabase}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Buat proyek baru di \url{https://supabase.com}.
+  \item Pilih wilayah (\textit{Region}) \textbf{Southeast Asia (Singapore)} agar latensi paling optimal untuk pengguna di Indonesia dan server Vercel kawasan Asia.
+  \item Pastikan opsi \textbf{Enable Data API} tetap aktif karena klien \texttt{@supabase/supabase-js} berkomunikasi melalui PostgREST Data API.
+\end{enumerate}
+
+\section{Inisialisasi Skema dan Data Awal}
+Aplikasi menyertakan dua berkas SQL di direktori \texttt{supabase/}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{\texttt{supabase/schema.sql}:} Membuat 3 tipe ENUM, 7 tabel, indeks performa, serta kebijakan \textit{Row Level Security} (RLS).
+  \begin{peringatanbox}[Perintah DROP TABLE pada schema.sql]
+    Baris awal \texttt{supabase/schema.sql} menjalankan \texttt{DROP TABLE IF EXISTS ... CASCADE} dan \texttt{DROP TYPE IF EXISTS ... CASCADE}. Skrip ini \textbf{hanya boleh dijalankan pada proyek baru atau setelah backup penuh}, karena akan menghapus seluruh data tabel aplikasi yang sudah ada.
+  \end{peringatanbox}
+  \item \textbf{\texttt{supabase/seed.sql}:} Mengisi baris awal \texttt{cafe\_settings}, 4 kategori menu, 84 item menu awal, dan 1 baris konfigurasi \texttt{reservation\_rules} dengan klausa \texttt{ON CONFLICT DO NOTHING}.
+\end{enumerate}
+
+\section{Struktur Tabel dan Kebijakan RLS}
+Tabel~\ref{tab:tabel-supabase} merangkum seluruh tabel yang dikelola di schema \texttt{public}.
+
+\begin{longtable}{>{\footnotesize\ttfamily\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{6.3cm}}
+\caption{Daftar tabel basis data pada \texttt{supabase/schema.sql}} \label{tab:tabel-supabase} \\
+\toprule
+Nama Tabel & Kunci Utama / Relasi & Fungsi dan Catatan Penting \\
+\midrule
+\endfirsthead
+\toprule
+Nama Tabel & Kunci Utama / Relasi & Fungsi dan Catatan Penting \\
+\midrule
+\endhead
+user\_profiles & \texttt{id uuid PK} $\rightarrow$ \texttt{auth.users(id)} & Menyimpan \texttt{email}, \texttt{full\_name}, \texttt{role} (\texttt{user\_role\_type}), \texttt{is\_active}, \texttt{last\_login\_at}. Tidak pernah menyimpan kata sandi. \\
+\addlinespace
+cafe\_settings & \texttt{id int PK} (\texttt{id = 1}) & Pengaturan identitas kafe, cerita ruang, fitur JSONB, alamat, tautan peta, Instagram, jam operasional JSONB, dan gambar hero. \\
+\addlinespace
+menu\_categories & \texttt{id text PK}, \texttt{slug unique} & Kategori katalog menu beserta urutan tampil (\texttt{sort\_order}) dan flag \texttt{is\_active}. \\
+\addlinespace
+menu\_items & \texttt{id text PK}, FK \texttt{category\_id} & Item menu lengkap (\textit{delete cascade} bila kategori dihapus), harga integer, opsi suhu array teks, badge, \texttt{is\_available}, \texttt{is\_featured}. \\
+\addlinespace
+reservation\_rules & \texttt{id int PK} (\texttt{id = 1}) & Parameter dinamis kalkulator: \texttt{is\_booking\_open}, \texttt{min\_guests}, \texttt{max\_guests}, \texttt{over\_capacity\_mode}, tarif, durasi, slot waktu, dan syarat ketentuan. \\
+\addlinespace
+reservations & \texttt{id text PK}, \texttt{booking\_code unique} & Data reservasi tamu, kode booking \texttt{RT-YYMM-NNN}, status (\texttt{PENDING}, \texttt{CONFIRMED}, \texttt{REJECTED}, \texttt{CANCELLED}, \texttt{COMPLETED}), \texttt{privacy\_consent}, dan \texttt{retention\_until} (bawaan 1 tahun). \\
+\addlinespace
+activity\_logs & \texttt{id text PK} & Rekaman jejak audit sistem (login berhasil/gagal, perubahan data, aksi reservasi), mencakup IP dan \textit{User-Agent}. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Row Level Security (RLS)}
+Seluruh 7 tabel diaktifkan dengan \texttt{ENABLE ROW LEVEL SECURITY}. Kebijakan RLS mengizinkan pembacaan publik hanya pada \texttt{cafe\_settings}, \texttt{menu\_categories} (\texttt{is\_active = true}), \texttt{menu\_items}, \texttt{reservation\_rules}, serta \texttt{INSERT} publik pada \texttt{reservations}. Tabel \texttt{user\_profiles} dan \texttt{activity\_logs} tidak memiliki kebijakan publik sama sekali sehingga hanya dapat diakses melalui \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} di server Next.js.
+
+% ============================================================
+\chapter{Manajemen Akun Staf dan Otorisasi (RBAC)}
+% ============================================================
+
+\section{Prosedur Pembuatan Akun Staf Baru}
+Aplikasi tidak menyediakan halaman pendaftaran publik. Penambahan staf dilakukan melalui dua tahap terpisah:
+
+\subsection{Tahap 1: Membuat Kredensial di Supabase Auth}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Buka Dashboard Supabase $\rightarrow$ \textbf{Authentication} $\rightarrow$ \textbf{Users}.
+  \item Klik \textbf{Add user} $\rightarrow$ \textbf{Create new user}.
+  \item Masukkan alamat \textbf{Email} dan \textbf{Password} staf.
+  \item Aktifkan opsi \textbf{Auto Confirm User}, lalu klik \textbf{Create user}.
+  \item Salin nilai \textbf{User UID} (format UUID) dari daftar pengguna.
+\end{enumerate}
+
+\subsection{Tahap 2: Mendaftarkan Profil dan Peran di \texttt{user\_profiles}}
+Jalankan perintah SQL berikut pada \textbf{SQL Editor} di Supabase:
+\begin{lstlisting}[language=SQL]
+insert into user_profiles (id, email, full_name, role)
+values (
+  '<UID-DARI-SUPABASE-AUTH>',
+  'nama@rindangteduh.com',
+  'Nama Lengkap Staf',
+  'OWNER'
+);
+\end{lstlisting}
+Nilai \texttt{role} harus tepat menggunakan salah satu dari 4 nilai tipe \texttt{user\_role\_type}: \texttt{'OWNER'}, \texttt{'MANAGEMENT'}, \texttt{'CASHIER'}, atau \texttt{'DEVELOPER'}.
+
+\section{Penonaktifan, Perubahan Peran, dan Penghapusan Akun}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Menonaktifkan Staf Tanpa Menghapus Histori:} Jalankan SQL berikut agar akun langsung ditolak saat login dengan pesan \textit{``Akun staf ini sedang dinonaktifkan.''}:
+  \begin{lstlisting}[language=SQL]
+update user_profiles set is_active = false where email = 'staf@rindangteduh.com';
+  \end{lstlisting}
+  \item \textbf{Mengubah Peran Staf:}
+  \begin{lstlisting}[language=SQL]
+update user_profiles set role = 'MANAGEMENT' where email = 'staf@rindangteduh.com';
+  \end{lstlisting}
+  \item \textbf{Menghapus Permanen:} Hapus pengguna dari \textbf{Authentication} $\rightarrow$ \textbf{Users}. Karena \texttt{user\_profiles.id} memiliki \texttt{ON DELETE CASCADE}, baris profil pada tabel aplikasi akan ikut terhapus secara otomatis.
+\end{itemize}
+
+\section{Matriks Hak Akses Endpoint API (\texttt{/api/*})}
+Otorisasi ditegakkan di lapis API melalui \texttt{requireSession(request, allowedRoles)} pada \texttt{src/lib/authz.ts} dengan pengelompokan peran:
+\begin{itemize}[leftmargin=1.5em,nosep]
+  \item \texttt{OWNER\_ROLES}: \texttt{OWNER}, \texttt{DEVELOPER}
+  \item \texttt{MANAGEMENT\_ROLES}: \texttt{OWNER}, \texttt{MANAGEMENT}, \texttt{DEVELOPER}
+  \item \texttt{STAFF\_ROLES}: \texttt{OWNER}, \texttt{MANAGEMENT}, \texttt{DEVELOPER}, \texttt{CASHIER}
+\end{itemize}
+
+\begin{longtable}{>{\footnotesize\ttfamily\raggedright\arraybackslash}p{4.3cm} >{\footnotesize\ttfamily\raggedright\arraybackslash}p{1.5cm} >{\footnotesize\ttfamily\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.9cm}}
+\caption{Spesifikasi kontrol akses dan pembatasan laju seluruh endpoint API} \label{tab:api-matrix} \\
+\toprule
+Endpoint & Metode & Izin Akses & Keterangan \\
+\midrule
+\endfirsthead
+\toprule
+Endpoint & Metode & Izin Akses & Keterangan \\
+\midrule
+\endhead
+/api/auth/login & POST & Publik & Rate limit 10 req / 5 menit per IP; menerbitkan cookie \texttt{rt\_session}. \\
+/api/auth/logout & POST & Terautentikasi/Semua & Menghapus cookie \texttt{rt\_session} dan mencatat log \texttt{LOGOUT}. \\
+/api/auth/session & GET & Terautentikasi & Mengembalikan data sesi aktif atau HTTP \texttt{401}. \\
+/api/settings & GET & Publik & Mengambil data \texttt{cafe\_settings}. \\
+/api/settings & PUT & MANAGEMENT\_ROLES & Menyunting profil kafe dan memicu revalidasi ISR. \\
+/api/categories & GET & Publik & Mengambil seluruh kategori menu. \\
+/api/categories & POST & MANAGEMENT\_ROLES & Menambah/memperbarui kategori menu. \\
+/api/categories & DELETE & MANAGEMENT\_ROLES & Menghapus kategori berdasarkan query \texttt{?id=}. \\
+/api/menu & GET & Publik & Mengambil seluruh item menu. \\
+/api/menu & POST & MANAGEMENT\_ROLES & Menambah/memperbarui item menu dan foto. \\
+/api/menu & DELETE & MANAGEMENT\_ROLES & Menghapus item menu berdasarkan query \texttt{?id=}. \\
+/api/menu/[id]/toggle & POST & STAFF\_ROLES & Toggle cepat stok menu (\texttt{isAvailable}). \\
+/api/reservation-rules & GET & Publik & Mengambil aturan dan tarif kalkulator reservasi. \\
+/api/reservation-rules & PUT & MANAGEMENT\_ROLES & Memperbarui rumus tarif dan batas kapasitas. \\
+/api/reservations & GET & STAFF\_ROLES & Mengambil seluruh daftar pengajuan reservasi. \\
+/api/reservations & POST & Publik & Rate limit 5 req / 10 menit per IP + 3 req / jam per nomor HP. \\
+/api/reservations & PATCH & STAFF\_ROLES & Mengubah status reservasi (\texttt{PENDING}, \texttt{CONFIRMED}, dll). \\
+/api/logs & GET & OWNER\_ROLES & Mengambil maksimal 200 log aktivitas terbaru. \\
+/api/users & GET & OWNER\_ROLES & Mengambil daftar profil staf tanpa data kredensial. \\
+/api/keep-alive & GET & Publik & Ping kesehatan DB Supabase (dipanggil cron Vercel). \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\chapter{Variabel Lingkungan dan Deployment Vercel}
+% ============================================================
+
+\section{Daftar Variabel Lingkungan}
+Tabel~\ref{tab:env-vars} merinci variabel lingkungan yang didefinisikan pada \texttt{.env.example}.
+
+\begin{longtable}{>{\footnotesize\ttfamily\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{6.8cm}}
+\caption{Konfigurasi variabel lingkungan untuk produksi dan lokal} \label{tab:env-vars} \\
+\toprule
+Nama Variabel & Wajib (Prod) & Fungsi \\
+\midrule
+\endfirsthead
+\toprule
+Nama Variabel & Wajib (Prod) & Fungsi \\
+\midrule
+\endhead
+NEXT\_PUBLIC\_SUPABASE\_URL & Ya & URL proyek Supabase dari \textit{Project Settings $\rightarrow$ API}. \\
+NEXT\_PUBLIC\_SUPABASE\_ANON\_KEY & Ya & Kunci publik anon Supabase, digunakan server hanya untuk verifikasi login \texttt{signInWithPassword}. \\
+SUPABASE\_SERVICE\_ROLE\_KEY & Ya & Kunci administratif penuh sisi server. \textbf{Jangan pernah} diberi awalan \texttt{NEXT\_PUBLIC\_} atau diekspos ke browser. \\
+SESSION\_SECRET & Ya & Kunci rahasia minimal 32 karakter untuk menandatangani cookie sesi HMAC-SHA256. Buat dengan \texttt{openssl rand -base64 48}. \\
+NEXT\_PUBLIC\_SITE\_URL & Ya & Domain produksi penuh (contoh: \texttt{https://rindang-teduh.vercel.app}) untuk \texttt{metadataBase}, sitemap, robots, dan gambar Open Graph. \\
+DEV\_ADMIN\_EMAIL & Tidak (Dev) & Email login darurat lokal saat Supabase kosong. Jangan dipasang di Vercel. \\
+DEV\_ADMIN\_PASSWORD & Tidak (Dev) & Sandi login darurat lokal. Jangan dipasang di Vercel. \\
+DEV\_ADMIN\_NAME & Tidak (Dev) & Nama tampilan login lokal (bawaan \texttt{Developer Lokal}). \\
+ALLOW\_LOCAL\_STORE\_WRITES & Tidak (Dev) & Mengizinkan tulis ke \texttt{data/store.json} saat \texttt{NODE\_ENV=production} di lokal. Jangan dipasang di Vercel. \\
+\bottomrule
+\end{longtable}
+
+\section{Urutan Prosedur Deployment ke Vercel}
+\begin{peringatanbox}[Urutan Wajib Sebelum Build Vercel]
+  Karena halaman \texttt{/}, \texttt{/menu}, dan \texttt{/reservasi} memiliki \texttt{revalidate = 3600}, perintah \texttt{next build} di Vercel akan mencoba melakukan kueri awal ke Supabase apabila kunci Supabase sudah dipasang. Pastikan \texttt{supabase/schema.sql} dan \texttt{supabase/seed.sql} \textbf{sudah dijalankan sebelum deployment pertama}.
+\end{peringatanbox}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Pastikan seluruh perubahan kode sudah di-\textit{commit} dan di-\textit{push} ke cabang \texttt{main} di GitHub.
+  \item Impor repositori GitHub di dashboard Vercel (framework otomatis terdeteksi sebagai Next.js).
+  \item Pada pengaturan proyek Vercel, pilih \textbf{Node.js Version: 22.x} (menghindari peringatan depresiasi Node 20 dari \texttt{@supabase/supabase-js}).
+  \item Tambahkan 5 variabel lingkungan produksi pada Tabel~\ref{tab:env-vars} untuk lingkungan \textit{Production}, \textit{Preview}, dan \textit{Development}.
+  \item Jalankan \textbf{Deploy}.
+  \item Setelah mendapatkan domain produksi akhir, perbarui nilai \texttt{NEXT\_PUBLIC\_SITE\_URL} dengan domain tersebut lalu lakukan \textbf{Redeploy} agar tag kanonis, \texttt{sitemap.xml}, \texttt{robots.txt}, dan gambar Open Graph menggunakan URL final.
+  \item Verifikasi endpoint \texttt{/api/keep-alive} mengembalikan respons JSON \texttt{\{"status":"ok","database":"up"\}}.
+\end{enumerate}
+
+\section{Penjadwalan Keep-Alive Supabase (\texttt{vercel.json})}
+Proyek Supabase paket gratis dapat otomatis dijeda (\textit{paused}) apabila tidak ada aktivitas selama 7 hari. Berkas \texttt{vercel.json} mengonfigurasi Vercel Cron Job untuk memanggil \texttt{/api/keep-alive} secara berkala setiap 3 hari pada pukul 00:00 UTC (\texttt{"schedule": "0 0 */3 * *"}). Endpoint tersebut menjalankan kueri ringan \texttt{SELECT id FROM cafe\_settings LIMIT 1}.
+
+% ============================================================
+\chapter{Keamanan Sistem, Header HTTP, dan SEO}
+% ============================================================
+
+\section{Mekanisme Sesi dan Middleware}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Token Sesi (\texttt{src/lib/session.ts}):} Payload berisi informasi pengguna (\texttt{id}, \texttt{email}, \texttt{fullName}, \texttt{role}), waktu terbit (\texttt{iat}), dan kedaluwarsa (\texttt{exp} = \texttt{iat + 30 menit}), disandikan Base64URL dan ditandatangani dengan HMAC-SHA256 menggunakan Web Crypto API agar kompatibel dengan \textit{Edge Runtime} Next.js Middleware.
+  \item \textbf{Atribut Cookie \texttt{rt\_session}:} \texttt{httpOnly: true}, \texttt{sameSite: "lax"}, \texttt{path: "/"}, \texttt{maxAge: 1800}, serta \texttt{secure: true} otomatis saat \texttt{NODE\_ENV === "production"}.
+  \item \textbf{Middleware (\texttt{src/middleware.ts}):} Mencegat seluruh rute \texttt{/admin/:path*}. Pengunjung tanpa token valid dialihkan (\texttt{307}) ke \texttt{/admin/login?callbackUrl=...} sambil menghapus cookie tidak valid. Staf yang sudah login dan membuka \texttt{/admin/login} otomatis dialihkan ke \texttt{/admin}.
+\end{itemize}
+
+\section{Pembatasan Laju (\textit{Rate Limiting}) dan Validasi}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{In-Memory Token Bucket (\texttt{src/lib/rateLimit.ts}):}
+  \begin{itemize}
+    \item \texttt{POST /api/auth/login}: Maksimal 10 permintaan per 5 menit per alamat IP.
+    \item \texttt{POST /api/reservations}: Maksimal 5 permintaan per 10 menit per alamat IP.
+  \end{itemize}
+  \begin{catatanbox}[Catatan Serverless Rate Limiting]
+    Pembatas in-memory berlaku per instans kontainer serverless Vercel. Untuk lapisan perlindungan persisten pada pengajuan reservasi, \texttt{db-supabase.ts} menambahkan kueri langsung ke basis data yang membatasi maksimal 3 reservasi per 1 jam untuk nomor telepon yang sama.
+  \end{catatanbox}
+  \item \textbf{Validasi Server (\texttt{src/lib/reservationValidation.ts}):} Seluruh input formulir reservasi divalidasi ulang di server (panjang nama 2--120 karakter, pola telepon 7--30 karakter, tanggal tidak boleh lampau, kecocokan durasi dan slot waktu terhadap aturan aktif, batas tamu mode \texttt{STRICT}/\texttt{WARNING}, persetujuan privasi wajib, serta batas catatan maksimal 500 karakter). Estimasi harga juga selalu dihitung ulang di server.
+\end{itemize}
+
+\section{Header Keamanan HTTP (\texttt{next.config.js})}
+Setiap respons aplikasi menyertakan konfigurasi berikut (dengan \texttt{poweredByHeader: false}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{X-Content-Type-Options: nosniff}
+  \item \texttt{X-Frame-Options: DENY}
+  \item \texttt{Referrer-Policy: strict-origin-when-cross-origin}
+  \item \texttt{Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()}
+  \item \texttt{Content-Security-Policy (CSP):} Membatasi skrip ke \texttt{'self' 'unsafe-inline'} (ditambah \texttt{'unsafe-eval'} khusus mode dev), gaya dari Google Fonts, gambar dari \texttt{'self' data: blob: https:}, iframe hanya untuk Google Maps, koneksi ke \texttt{'self' https://*.supabase.co}, serta \texttt{frame-ancestors 'none'}.
+\end{itemize}
+
+\section{Metadata SEO, Favicon, dan Kontrol Indeks}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Favicon (\texttt{src/app/icon.svg}):} Ikon vektor monogram ``RT'' berwarna krem hangat di atas latar hijau gelap.
+  \item \textbf{Open Graph (\texttt{src/app/opengraph-image.tsx}):} Menghasilkan gambar pratinjau tautan \texttt{1200x630} secara dinamis saat tautan dibagikan ke WhatsApp, Instagram, atau media sosial lain.
+  \item \textbf{Robots \& Sitemap:} Berkas \texttt{src/app/robots.ts} mengizinkan pengindeksan publik dan melarang perayapan pada \texttt{/admin} dan \texttt{/api}. Berkas \texttt{src/app/sitemap.ts} mendaftarkan rute \texttt{/}, \texttt{/menu}, dan \texttt{/reservasi}. Halaman \texttt{/admin/login} juga menyertakan meta robots \texttt{noindex, nofollow} melalui \texttt{src/app/admin/login/layout.tsx}.
+\end{itemize}
+
+% ============================================================
+\chapter{Pemeliharaan, Backup, dan Pemecahan Masalah}
+% ============================================================
+
+\section{Rutinitas Pemeliharaan dan Backup}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Backup Basis Data Berkala:} Lakukan backup terjadwal melalui Dashboard Supabase (atau ekspor \texttt{pg\_dump} untuk proyek yang mengaktifkan akses koneksi langsung) terutama sebelum menjalankan migrasi skema apa pun.
+  \item \textbf{Retensi Data Pelanggan (UU PDP):} Kolom \texttt{retention\_until} pada tabel \texttt{reservations} otomatis diisi 1 tahun sejak tanggal pengajuan. Administrator disarankan menjalankan kueri pembersihan atau anonimisasi berkala terhadap data reservasi lampau yang sudah melewati masa retensi:
+  \begin{lstlisting}[language=SQL]
+delete from reservations
+where retention_until < current_date
+  and status in ('COMPLETED', 'REJECTED', 'CANCELLED');
+  \end{lstlisting}
+  \item \textbf{Audit Log Berkala:} Periksa tab \textit{Log Audit Sistem} atau tabel \texttt{activity\_logs} secara berkala untuk mendeteksi lonjakan peristiwa \texttt{LOGIN\_FAILED}.
+  \item \textbf{Verifikasi Kesehatan Pasca-Deployment:} Jalankan pengujian cepat terhadap \texttt{GET /api/keep-alive} (harus HTTP \texttt{200} dengan \texttt{"database":"up"}), \texttt{GET /admin} tanpa sesi (harus redirect \texttt{307}), dan \texttt{POST /api/menu} tanpa sesi (harus HTTP \texttt{401}).
+\end{enumerate}
+
+\section{Panduan Pemecahan Masalah Teknis}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.1cm}}
+\caption{Daftar masalah umum administrasi sistem beserta penanganannya} \label{tab:troubleshooting} \\
+\toprule
+Gejala / Pesan Galat & Kemungkinan Penyebab & Langkah Perbaikan \\
+\midrule
+\endfirsthead
+\toprule
+Gejala / Pesan Galat & Kemungkinan Penyebab & Langkah Perbaikan \\
+\midrule
+\endhead
+Build Vercel gagal saat \textit{Collecting page data} & Variabel Supabase sudah dipasang di Vercel, tetapi tabel belum dibuat di Supabase. & Jalankan \texttt{supabase/schema.sql} dan \texttt{supabase/seed.sql} terlebih dahulu, lalu lakukan \textit{Redeploy}. \\
+\addlinespace
+Endpoint write mengembalikan HTTP \texttt{503} (\texttt{StorageNotConfiguredError}) & \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} atau \texttt{NEXT\_PUBLIC\_SUPABASE\_URL} belum diisi di server produksi. & Lengkapi variabel di pengaturan proyek Vercel dan lakukan \textit{Redeploy}. \\
+\addlinespace
+Server error saat login/verifikasi sesi di produksi & \texttt{SESSION\_SECRET} kosong atau panjangnya kurang dari 32 karakter. & Buat rahasia acak $\ge$ 32 karakter (\texttt{openssl rand -base64 48}), simpan di Vercel, lalu \textit{Redeploy}. \\
+\addlinespace
+\texttt{/api/keep-alive} mengembalikan \texttt{"status":"skipped"} & Variabel admin Supabase tidak terbaca di lingkungan saat ini. & Pastikan \texttt{NEXT\_PUBLIC\_SUPABASE\_URL} dan \texttt{SUPABASE\_SERVICE\_ROLE\_KEY} aktif untuk target \textit{Environment} yang benar di Vercel. \\
+\addlinespace
+Login ditolak meski email dan sandi Auth benar & Baris \texttt{user\_profiles} belum dibuat atau \texttt{is\_active = false}. & Periksa kecocokan UUID dan email pada tabel \texttt{user\_profiles}, dan pastikan \texttt{is\_active} bernilai \texttt{true}. \\
+\bottomrule
+\end{longtable}
+
+\end{document}

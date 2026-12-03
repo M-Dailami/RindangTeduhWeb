@@ -1,9 +1,12 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Lock, Mail, ArrowRight, AlertCircle, Coffee } from "lucide-react";
+import { Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -46,18 +49,20 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-forest-night text-warm-cream flex flex-col justify-center items-center p-4 sm:p-6">
+    <div className="glass-page min-h-screen text-warm-cream flex flex-col justify-center items-center p-4 sm:p-6">
+      <div className="mb-4 flex w-full max-w-md justify-end">
+        <ThemeToggle />
+      </div>
+
       {/* Brand Header */}
       <div className="w-full max-w-md text-center space-y-3 mb-8">
         <Link
           href="/"
           className="inline-flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-matcha-mist rounded-sm p-1"
         >
-          <div className="w-12 h-12 rounded-full bg-deep-forest border border-moss flex items-center justify-center text-matcha-mist shadow-lg group-hover:border-matcha-mist transition-colors">
-            <Coffee className="w-6 h-6" aria-hidden="true" />
-          </div>
+          <BrandLogo className="size-16" />
           <div className="text-left">
-            <span className="font-serif tracking-widest text-lg font-bold text-warm-cream uppercase block">
+            <span className="tracking-widest text-lg font-bold text-warm-cream uppercase block">
               Rindang Teduh
             </span>
             <span className="text-[10px] tracking-widest text-moss uppercase font-medium">
@@ -68,9 +73,9 @@ export default function AdminLoginPage() {
       </div>
 
       {/* Login Card */}
-      <div className="w-full max-w-md bg-canopy rounded-2xl border border-moss/40 p-8 shadow-2xl space-y-6">
+      <div className="motion-enter w-full max-w-md glass-panel rounded-[1.5rem] p-8 space-y-6">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-warm-cream">
+          <h1 className="text-2xl font-bold text-warm-cream">
             Masuk ke Panel Admin
           </h1>
           <p className="text-xs text-warm-cream/70 mt-1">
@@ -101,7 +106,7 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@rindangteduh.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-forest-night border border-moss/50 text-warm-cream text-xs placeholder:text-warm-cream/40 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-forest-night/70 border border-moss/50 text-warm-cream text-xs placeholder:text-muted-ink/80 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
                 required
               />
             </div>
@@ -122,7 +127,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-forest-night border border-moss/50 text-warm-cream text-xs placeholder:text-warm-cream/40 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-forest-night/70 border border-moss/50 text-warm-cream text-xs placeholder:text-muted-ink/80 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
                 required
               />
             </div>
@@ -131,7 +136,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 px-4 rounded-lg bg-deep-forest border border-moss/80 text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-moss hover:text-forest-night transition-colors disabled:opacity-50 min-h-[44px] flex items-center justify-center gap-2 pt-3"
+            className="w-full py-3.5 px-4 glass-action rounded-full text-warm-cream text-xs font-semibold tracking-wider uppercase disabled:opacity-50 min-h-[44px] flex items-center justify-center gap-2 pt-3"
           >
             <span>{isLoading ? "Memeriksa Autentikasi..." : "Masuk Ke Dashboard"}</span>
             <ArrowRight className="w-4 h-4 text-matcha-mist" />

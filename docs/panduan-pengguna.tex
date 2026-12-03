@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{parskip}
+
+% Warna tema Rindang Teduh
+\definecolor{ForestNight}{HTML}{0E1B16}
+\definecolor{DeepForest}{HTML}{1B4332}
+\definecolor{MossGreen}{HTML}{40916C}
+\definecolor{WarmCream}{HTML}{F7F4EC}
+\definecolor{MutedInk}{HTML}{4A5550}
+\definecolor{BorderLight}{HTML}{D5CEC0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=DeepForest,
+  urlcolor=MossGreen,
+  pdftitle={Panduan Pengguna Platform Web Rindang Teduh Warkop},
+  pdfauthor={Rindang Teduh Warkop}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{MutedInk}{Rindang Teduh Warkop --- Panduan Pengguna}}
+\fancyhead[R]{\small\textcolor{MutedInk}{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{DeepForest}}
+  {\chaptername\ \thechapter}{12pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{DeepForest}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{ForestNight}}{\thesubsection}{1em}{}
+
+\newtcolorbox{catatanbox}[1][Catatan]{
+  colback=WarmCream,
+  colframe=DeepForest,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt
+}
+
+\newtcolorbox{peringatanbox}[1][Peringatan]{
+  colback=red!5!white,
+  colframe=red!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\color{MossGreen}\rule{\linewidth}{1.5pt}}\par
+  \vspace{0.8cm}
+  {\Huge\bfseries\color{DeepForest}
+    PANDUAN PENGGUNA\par
+    \vspace{0.35cm}
+    PLATFORM WEB RINDANG TEDUH WARKOP\par}
+  \vspace{0.6cm}
+  {\Large\color{MutedInk}
+    Profil Kafe, Menu Digital (NFC \& QR), Kalkulator Reservasi, dan Panel CMS Staf\par}
+  \vspace{0.8cm}
+  {\color{MossGreen}\rule{\linewidth}{1.5pt}}\par
+  \vspace{2cm}
+
+  \begin{tcolorbox}[colback=WarmCream,colframe=BorderLight,width=0.85\textwidth,arc=4pt]
+    \centering
+    \textbf{Lokasi Kafe:}\par
+    Jl.\ Srengseng Sawah No.\ 17, Jagakarsa\par
+    (Kawasan Kampus Politeknik Negeri Media Kreatif), Jakarta Selatan 12640\par
+    \vspace{0.4cm}
+    \textbf{Instagram Resmi:} \texttt{@rindangteduh\_}\par
+  \end{tcolorbox}
+
+  \vfill
+  {\large
+    Versi Dokumen: 1.0 --- Desember 2026\par
+    \vspace{0.15cm}
+    Disusun dalam Bahasa Indonesia untuk Pengunjung, Kasir, Manajemen, dan Pemilik\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ============================================================
+\chapter{Pendahuluan}
+% ============================================================
+
+\section{Tentang Platform Web Rindang Teduh}
+Platform Web Rindang Teduh Warkop adalah sistem informasi terpadu berbasis web yang dirancang untuk tiga kebutuhan utama:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Profil Kafe (\texttt{/}):} Menampilkan informasi kafe, narasi ruang, daftar fasilitas unggulan, rekomendasi menu pilihan, ringkasan tarif reservasi, jam operasional, dan petunjuk lokasi Google Maps.
+  \item \textbf{Menu Digital Meja NFC \& QR (\texttt{/menu}):} Katalog menu lengkap yang dapat diakses pelanggan langsung dari ponsel dengan memindai kode QR atau menempelkan ponsel pada tag NFC di meja, dilengkapi status ketersediaan stok secara langsung (\textit{real-time}).
+  \item \textbf{Kalkulator \& Pengajuan Reservasi (\texttt{/reservasi}):} Sarana simulasi biaya sewa acara/komunitas secara transparan sekaligus formulir pengiriman permintaan reservasi yang menghasilkan Kode Booking unik.
+  \item \textbf{Panel CMS Admin (\texttt{/admin}):} Ruang kerja internal staf untuk memperbarui ketersediaan stok menu, memproses pengajuan reservasi, mengelola daftar menu dan kategori, mengubah aturan tarif, menyunting profil kafe, membuat QR Code/tautan NFC, serta memantau log audit sistem.
+\end{enumerate}
+
+\section{Daftar Peran Pengguna}
+Setiap pengguna berinteraksi dengan sistem sesuai perannya masing-masing sebagaimana tercantum pada Tabel~\ref{tab:peran-pengguna}.
+
+\begin{longtable}{>{\bfseries\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{7.2cm}}
+\caption{Ringkasan peran pengguna pada platform Rindang Teduh} \label{tab:peran-pengguna} \\
+\toprule
+Peran & Area Akses & Hak dan Tugas Utama \\
+\midrule
+\endfirsthead
+\toprule
+Peran & Area Akses & Hak dan Tugas Utama \\
+\midrule
+\endhead
+Pengunjung Publik & \texttt{/}, \texttt{/menu}, \texttt{/reservasi} & Melihat profil kafe, menelusuri menu digital beserta status stok, menghitung estimasi biaya, dan mengajukan reservasi. \\
+\addlinespace
+\texttt{CASHIER} (Kasir) & \texttt{/admin} (Tab Kasir \& Reservasi) & Mengubah status stok menu (\textit{Tersedia} / \textit{Habis}) dalam satu ketukan serta memantau dan memproses status reservasi. \\
+\addlinespace
+\texttt{MANAGEMENT} (Manajemen) & \texttt{/admin} (Semua tab operasional) & Seluruh hak Kasir ditambah pengelolaan kategori dan item menu, unggah foto menu, pengaturan rumus/aturan reservasi, profil kafe, dan generator QR/NFC. \\
+\addlinespace
+\texttt{OWNER} / \texttt{DEVELOPER} & \texttt{/admin} (Akses penuh) & Seluruh hak Manajemen ditambah akses membaca Log Audit Sistem (\texttt{/api/logs}) dan daftar pengguna staf (\texttt{/api/users}). \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\chapter{Panduan Pengunjung Publik}
+% ============================================================
+
+\section{Halaman Beranda (\texttt{/})}
+Halaman beranda menyajikan gambaran lengkap mengenai suasana dan layanan Rindang Teduh Warkop:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Navigasi Atas (\textit{Navbar}):} Memuat tautan cepat ke \textit{PROFIL CAFE}, \textit{DAFTAR MENU}, \textit{KALKULATOR RESERVASI}, \textit{LOKASI}, serta tombol \textit{Booking Tempat}. Pada layar ponsel, menu navigasi dapat dibuka melalui tombol ikon garis tiga di kanan atas.
+  \item \textbf{Bagian Utama (\textit{Hero}):} Menampilkan slogan kafe, foto suasana kafe, serta dua tombol aksi cepat: \textbf{Lihat Menu Digital} dan \textbf{Hitung Estimasi Reservasi}.
+  \item \textbf{Cerita Ruang:} Memaparkan kisah singkat kafe beserta lencana fasilitas utama (misalnya ruang terbuka hijau, kopi lokal, akses NFC \& QR, area diskusi komunitas, dan kapasitas hingga 80 kursi).
+  \item \textbf{Sajian Pilihan Hari Ini:} Menampilkan hingga 3 menu rekomendasi yang ditandai pengelola, lengkap dengan harga dan indikator ketersediaan (\textit{Tersedia} atau \textit{Habis}).
+  \item \textbf{Lokasi \& Waktu:} Menampilkan alamat lengkap di kawasan Politeknik Negeri Media Kreatif, jam operasional hari kerja (Senin--Jumat) dan akhir pekan (Sabtu--Minggu), penanda status \textbf{HARI INI BUKA}, serta tombol menuju Google Maps dan Instagram resmi \texttt{@rindangteduh\_}.
+\end{itemize}
+
+\section{Menggunakan Daftar Menu Digital (\texttt{/menu})}
+Halaman \texttt{/menu} dioptimalkan untuk penggunaan cepat melalui ponsel saat pelanggan duduk di meja kafe.
+
+\subsection{Mencari dan Memfilter Menu}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Pencarian Kata Kunci:} Gunakan kolom pencarian di bagian atas (bertuliskan \textit{``Cari kopi, mie instan, pancong...''}) untuk mencari berdasarkan nama menu, subkategori, atau deskripsi. Klik tombol silang (\textbf{X}) di sisi kanan kolom untuk menghapus pencarian.
+  \item \textbf{Filter Kategori:} Gunakan bilah kategori yang menempel di bawah header (\textit{Semua Menu}, \textit{Coffee Beans}, \textit{Special Drinks}, \textit{Snacks}, \textit{Makanan Utama}) untuk menyaring daftar menu sesuai kategori.
+  \item \textbf{Jika Menu Tidak Ditemukan:} Klik tombol \textbf{Tampilkan Semua Menu} untuk mereset filter dan kata kunci pencarian.
+\end{enumerate}
+
+\subsection{Membaca Status dan Detail Menu}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Penanda Label:} Beberapa menu menampilkan label khusus (misalnya \texttt{FAVORIT}, \texttt{SPESIAL}, \texttt{TERLARIS}). Menu yang sedang kosong ditandai dengan lencana merah \textbf{Habis}.
+  \item \textbf{Membuka Detail Menu:} Ketuk baris menu mana saja untuk membuka jendela detail yang menampilkan kategori, subkategori, harga dalam Rupiah, status stok (\textit{Status: Tersedia} atau \textit{Status: Stok Habis}), serta \textbf{Pilihan Suhu Penyajian} (seperti \textit{Dingin (Es)}, \textit{Panas (Hot)}, atau \textit{Normal}) bila tersedia.
+  \item \textbf{Menutup Detail Menu:} Tekan tombol \textbf{Tutup}, ketuk ikon silang, ketuk area gelap di luar kotak, atau tekan tombol \texttt{Escape} pada papan ketik.
+  \item \textbf{Cara Pemesanan:} Catat atau pilih nama menu beserta suhu penyajiannya, lalu sampaikan pesanan Anda kepada kasir.
+\end{itemize}
+
+\section{Menggunakan Kalkulator \& Pengajuan Reservasi (\texttt{/reservasi})}
+Halaman ini digunakan untuk merencanakan acara rapat, diskusi buku, lokakarya, atau kumpul komunitas.
+
+\subsection{Membaca Ketentuan dan Kapasitas}
+Pada panel kiri (\textit{Informasi \& Ketentuan Acara}), periksa informasi berikut sebelum mengisi formulir:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Kapasitas Tempat Duduk:} Batas minimal dan maksimal peserta standar yang ditetapkan kafe (secara bawaan 5 hingga 80 orang).
+  \item \textbf{Skema Tarif Dasar:} Rincian tarif per orang, tarif per jam pemakaian ruangan, dan biaya dasar pemesanan (jika ada).
+  \item \textbf{Syarat \& Ketentuan:} Aturan resmi pengajuan (misalnya batas waktu pengajuan H-2, pembatalan H-1, fasilitas yang termasuk, dan aturan makanan dari luar).
+\end{itemize}
+
+\subsection{Langkah Mengisi dan Mengirim Reservasi}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Pilih \textbf{Tanggal Kedatangan Acara} (tidak dapat memilih tanggal yang sudah lewat).
+  \item Pilih \textbf{Waktu Mulai Acara} dari daftar slot yang tersedia (misalnya \texttt{10:00 WIB (Pagi)}, \texttt{14:00 WIB (Siang/Sore)}, \texttt{16:00 WIB (Sore)}, atau \texttt{19:00 WIB (Malam)}).
+  \item Pilih \textbf{Durasi Pemakaian Ruang} (misalnya 2 Jam, 3 Jam, atau 4 Jam).
+  \item Atur \textbf{Jumlah Peserta / Tamu} menggunakan tombol \textbf{-} / \textbf{+} atau mengetikkan angka secara langsung. Perhatikan kotak notifikasi kapasitas:
+  \begin{itemize}
+    \item Jika jumlah peserta di bawah batas minimal, pengajuan belum dapat dikirim.
+    \item Jika melebihi kapasitas maksimal standar: pada mode \textbf{WARNING}, sistem menampilkan peringatan bahwa tim akan meninjau kesiapan kursi tambahan; pada mode \textbf{STRICT}, sistem membatasi angka maksimal sesuai kapasitas standar.
+  \end{itemize}
+  \item Periksa kotak gelap \textbf{Ringkasan Estimasi Biaya}. Rumus perhitungan otomatis adalah:
+  \[
+    \text{Total Estimasi} = (\text{Jumlah Tamu} \times \text{Tarif/Orang}) + (\text{Durasi Jam} \times \text{Tarif/Jam}) + \text{Biaya Dasar}
+  \]
+  \begin{catatanbox}[Catatan Estimasi Biaya]
+    Angka yang tampil bersifat estimasi awal dan belum termasuk pembayaran langsung di kasir.
+  \end{catatanbox}
+  \item Lengkapi bagian \textbf{Data Pemesan Reservasi}:
+  \begin{itemize}
+    \item \textbf{Nama Lengkap / Nama Komunitas} (wajib diisi, 2--120 karakter).
+    \item \textbf{Nomor WhatsApp Aktif} (wajib diisi, 7--30 karakter angka/tanda \texttt{+}, spasi, atau tanda hubung).
+    \item \textbf{Catatan Kebutuhan Khusus} (opsional, maksimal 500 karakter, misalnya kebutuhan colokan tambahan atau tata letak meja).
+    \item Centang kotak persetujuan pelindungan data pribadi (sesuai kebijakan privasi dan UU PDP).
+  \end{itemize}
+  \item Klik tombol \textbf{Simpan \& Lanjutkan Ke Instagram}.
+\end{enumerate}
+
+\subsection{Menyimpan Kode Booking dan Konfirmasi ke Instagram}
+Setelah pengajuan berhasil disimpan:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Sistem menampilkan kartu \textbf{Bukti Pengajuan Reservasi (Tiket Digital)} berstatus \textbf{PENDING REVIEW} dengan kode unik berformat \texttt{RT-YYMM-NNN} (contoh: \texttt{RT-2612-001}).
+  \item Klik \textbf{Salin Teks Konfirmasi} untuk menyalin seluruh detail reservasi ke papan klip (\textit{clipboard}).
+  \item Klik \textbf{Buka DM Instagram @rindangteduh\_}, lalu tempel (\textit{paste}) pesan tersebut ke pesan langsung (DM) Instagram resmi Rindang Teduh agar admin dapat mengonfirmasi ketersediaan jadwal Anda.
+\end{enumerate}
+
+\begin{catatanbox}[Pembatasan Anti-Spam]
+  Untuk menjaga kelancaran layanan, sistem membatasi maksimal 5 kali pengajuan reservasi per 10 menit dari alamat IP yang sama, dan maksimal 3 pengajuan per 1 jam dari nomor WhatsApp yang sama.
+\end{catatanbox}
+
+% ============================================================
+\chapter{Panduan Login dan Sesi Staf}
+% ============================================================
+
+\section{Masuk ke Panel CMS Admin (\texttt{/admin/login})}
+Halaman portal staf hanya diperuntukkan bagi pengelola dan kasir resmi. Tautan menuju halaman ini tersedia pada bagian bawah situs (\textit{Portal Staf (/admin/login)}).
+\begin{enumerate}[leftmargin=1.5em]
+  \item Buka alamat \texttt{/admin/login}.
+  \item Masukkan \textbf{Email Akun Staf} dan \textbf{Kata Sandi} yang telah didaftarkan oleh Owner/Administrator.
+  \item Klik tombol \textbf{Masuk Ke Dashboard}. Jika autentikasi berhasil, Anda akan diarahkan ke halaman \texttt{/admin}.
+\end{enumerate}
+
+\begin{peringatanbox}[Batas Percobaan Login]
+  Demi keamanan, sistem membatasi maksimal 10 kali percobaan login setiap 5 menit per alamat IP. Jika melebihi batas tersebut, tunggu beberapa menit sebelum mencoba kembali.
+\end{peringatanbox}
+
+\section{Keamanan Sesi dan Waktu Habis Otomatis}
+\begin{itemize}[leftmargin=1.5em]
+  \item Setiap sesi staf berlaku selama \textbf{30 menit}. Pada bilah atas dashboard terdapat indikator jam hitung mundur (misalnya \texttt{29m}) yang menunjukkan sisa masa berlaku sesi Anda.
+  \item Apabila waktu sesi habis, sistem otomatis mengeluarkan Anda dari dashboard dan meminta login ulang.
+  \item Selalu klik tombol merah \textbf{Keluar} di pojok kanan atas setelah selesai bertugas, terutama jika menggunakan perangkat kasir bersama.
+\end{itemize}
+
+% ============================================================
+\chapter{Panduan Operasional Kasir \& Staf}
+% ============================================================
+
+Tab \textbf{Panel Kasir (Stok Cepat)} dan \textbf{Reservasi} tersedia untuk seluruh peran staf, termasuk \texttt{CASHIER}. Pengguna dengan peran \texttt{CASHIER} akan langsung diarahkan ke tab Panel Kasir saat membuka dashboard.
+
+\section{Panel Kasir --- Ubah Stok Menu Cepat}
+Gunakan tab \textbf{Panel Kasir (Stok Cepat)} saat bahan baku suatu menu habis atau tersedia kembali selama jam operasional berlangsung.
+\begin{enumerate}[leftmargin=1.5em]
+  \item Cari kartu menu yang ingin diubah pada daftar grid.
+  \item Klik tombol status di sebelah kanan item:
+  \begin{itemize}
+    \item Tombol hijau bertuliskan \textbf{Tersedia}: menandakan menu dapat dipesan pengunjung.
+    \item Tombol merah bertuliskan \textbf{Habis}: menandakan menu sedang kosong.
+  \end{itemize}
+  \item Status berubah dalam satu ketukan dan notifikasi konfirmasi muncul di pojok kanan bawah.
+  \item Halaman publik \texttt{/menu} dan beranda \texttt{/} otomatis diperbarui melalui mekanisme \textit{On-Demand Revalidation}.
+\end{enumerate}
+
+\section{Mengelola Daftar Permintaan Reservasi}
+Tab \textbf{Reservasi} menampilkan seluruh permintaan masuk dari halaman publik, diurutkan dari pengajuan terbaru.
+
+\subsection{Pencarian dan Penyaringan Data}
+\begin{itemize}[leftmargin=1.5em]
+  \item Gunakan kolom pencarian bertuliskan \textit{``Cari kode booking / nama...''} untuk memfilter berdasarkan Kode Booking, nama pemesan, atau nomor WhatsApp.
+  \item Gunakan pilihan status (\textit{Semua Status}, \texttt{PENDING}, \texttt{CONFIRMED}, \texttt{COMPLETED}, \texttt{REJECTED}, \texttt{CANCELLED}) untuk menyaring daftar.
+\end{itemize}
+
+\subsection{Alur Pemrosesan Status Reservasi}
+Setiap pengajuan baru berstatus awal \texttt{PENDING}. Staf dapat memperbarui status menggunakan tombol aksi di kolom paling kanan:
+\begin{itemize}[leftmargin=1.5em]
+  \item Saat status \texttt{PENDING}:
+  \begin{itemize}
+    \item Klik \textbf{Konfirmasi} (tombol hijau) untuk mengubah status menjadi \texttt{CONFIRMED} setelah jadwal disepakati dengan pelanggan.
+    \item Klik \textbf{Tolak} (tombol merah) untuk mengubah status menjadi \texttt{REJECTED} jika jadwal penuh atau tidak memenuhi ketentuan.
+  \end{itemize}
+  \item Saat status \texttt{CONFIRMED}:
+  \begin{itemize}
+    \item Klik \textbf{Tandai Selesai} setelah acara pelanggan selesai dilaksanakan (status berubah menjadi \texttt{COMPLETED}).
+  \end{itemize}
+  \item Saat status \texttt{COMPLETED}, \texttt{REJECTED}, atau \texttt{CANCELLED}:
+  \begin{itemize}
+    \item Klik \textbf{Reset Pending} apabila perlu mengembalikan pengajuan ke status peninjauan ulang.
+  \end{itemize}
+\end{itemize}
+Setiap perubahan status otomatis mencatat nama staf pemroses (\textit{processedBy}) serta menyimpannya ke dalam log audit sistem.
+
+% ============================================================
+\chapter{Panduan Manajemen \& Pemilik (CMS)}
+% ============================================================
+
+Tab berikut hanya ditampilkan bagi akun dengan peran \texttt{MANAGEMENT}, \texttt{OWNER}, dan \texttt{DEVELOPER}.
+
+\section{Katalog Menu \& Kategori}
+\subsection{Mengelola Kategori Menu}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Menambah Kategori:} Ketik nama kategori pada kolom \textit{``Nama Kategori Baru...''}, lalu klik \textbf{Tambah Kategori}.
+  \item \textbf{Menghapus Kategori:} Klik ikon tempat sampah di samping nama kategori yang ingin dihapus.
+  \begin{peringatanbox}[Perhatian Penghapusan Kategori]
+    Menghapus sebuah kategori akan \textbf{ikut menghapus seluruh item menu} yang berada di dalam kategori tersebut secara permanen.
+  \end{peringatanbox}
+\end{itemize}
+
+\subsection{Menambah dan Menyunting Item Menu}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Klik \textbf{Tambah Menu Baru} untuk membuat item baru, atau klik \textbf{Edit} pada baris item yang sudah ada.
+  \item Isi data menu pada jendela formulir:
+  \begin{itemize}
+    \item \textbf{Nama Menu} dan \textbf{Kategori} (wajib).
+    \item \textbf{Harga (Rupiah)} dalam angka bulat tanpa titik/koma (wajib).
+    \item \textbf{Deskripsi \& Komposisi} (opsional).
+    \item \textbf{Unggah Foto:} Klik \textbf{Pilih File Foto}. Sistem otomatis mengompresi foto di peramban menjadi format \textbf{WebP} berdimensi maksimal \texttt{1200x1200} piksel sebelum disimpan. Sebagai alternatif, isi kolom \textbf{URL Foto Cadangan} dengan tautan gambar \texttt{https://...}.
+    \item \textbf{Badge Khusus} (opsional, misalnya \texttt{TERLARIS} atau \texttt{FAVORIT}).
+    \item Centang \textbf{Tampilkan di Beranda (Rekomendasi)} bila item ingin diprioritaskan pada bagian \textit{Sajian Pilihan Hari Ini} di halaman utama.
+    \item Centang \textbf{Stok Tersedia} untuk menandai menu siap dipesan.
+  \end{itemize}
+  \item Klik \textbf{Simpan Menu}.
+  \item Untuk menghapus item secara permanen, klik tombol \textbf{Hapus} pada baris tabel item dan konfirmasi dialog yang muncul.
+\end{enumerate}
+
+\section{Aturan \& Rumus Reservasi}
+Tab ini mengendalikan logika kalkulator di halaman \texttt{/reservasi} tanpa perlu mengubah kode program:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Status Penerimaan Reservasi:} Klik saklar untuk beralih antara \textbf{Penerimaan Dibuka} dan \textbf{Ditutup Sementara}. Jika ditutup, pengunjung tidak dapat mengirim pengajuan baru.
+  \item \textbf{Batas Minimal \& Maksimal Orang:} Tentukan \texttt{min\_guests} dan \texttt{max\_guests}.
+  \item \textbf{Mode Kelebihan Kapasitas:} Pilih \textbf{WARNING} (pengunjung masih boleh mengajukan di atas batas maksimal dengan pesan peringatan) atau \textbf{STRICT} (pengajuan di atas batas maksimal ditolak sistem). Jika memilih \texttt{WARNING}, sesuaikan \textbf{Teks Pesan Peringatan Kelebihan Kursi}.
+  \item \textbf{Formula Tarif:} Atur \texttt{price\_per\_person}, \texttt{price\_per\_hour}, dan \texttt{base\_fee} dalam Rupiah.
+  \item \textbf{Teks Ketentuan Reservasi:} Masukkan daftar syarat dan ketentuan (satu poin per baris).
+  \item Klik \textbf{Simpan Perubahan Aturan Reservasi} agar perubahan berlaku langsung di halaman publik.
+\end{itemize}
+
+\section{Profil Kafe \& Jam Buka}
+Tab ini memungkinkan pengelola mengubah teks identitas di beranda secara dinamis:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Nama Cafe} dan \textbf{Tagline Utama} (tanda koma pada tagline otomatis membagi warna teks judul di beranda).
+  \item \textbf{Judul Cerita Ruang} dan \textbf{Teks Narasi Cerita Kafe}.
+  \item \textbf{Alamat Lengkap} dan \textbf{Instagram URL}.
+  \item \textbf{Jam Operasional:} Atur jam buka untuk \textit{Senin - Jumat} dan \textit{Sabtu - Minggu}, serta centang \textbf{Tampilkan Status ``HARI INI BUKA''} untuk menampilkan indikator hijau berkedip di beranda.
+  \item Klik \textbf{Simpan Profil Cafe}.
+\end{itemize}
+
+\section{Generator QR Code \& NFC Meja}
+Tab ini menghasilkan kode QR secara otomatis berdasarkan alamat domain situs yang sedang diakses (\texttt{window.location.origin}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{QR Code Menu Digital (\texttt{/menu}):} Klik \textbf{Unduh Gambar QR Menu} untuk menyimpan berkas \texttt{qrcode-menu-rindang-teduh.png} siap cetak, atau klik \textbf{Salin URL Tag NFC Meja} untuk menyalin tautan permanen yang dapat ditulis ke stiker NFC meja menggunakan aplikasi penulis NFC di ponsel.
+  \item \textbf{QR Code Reservasi Ruangan (\texttt{/reservasi}):} Klik \textbf{Unduh Gambar QR Reservasi} untuk mengunduh \texttt{qrcode-reservasi-rindang-teduh.png}, atau klik \textbf{Salin URL Tag NFC Reservasi}.
+\end{enumerate}
+
+\section{Log Audit Sistem}
+Tab \textbf{Log Audit Sistem} merekam aktivitas keamanan dan operasional (hingga 200 log terbaru), mencakup percobaan login berhasil/gagal, perubahan stok menu, pengelolaan kategori/item menu, pembaruan pengaturan, serta perubahan status reservasi beserta alamat IP dan informasi perangkat (\textit{User-Agent}).
+\begin{catatanbox}[Hak Akses Log Audit]
+  Demi privasi dan keamanan operasional, data log aktivitas dari server hanya dimuat untuk pengguna dengan peran \texttt{OWNER} dan \texttt{DEVELOPER}. Akun \texttt{MANAGEMENT} tidak menerima daftar log dari server.
+\end{catatanbox}
+
+% ============================================================
+\chapter{Pemecahan Masalah Pengguna (FAQ)}
+% ============================================================
+
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[Tidak bisa login ke \texttt{/admin/login} dengan pesan akun belum terdaftar sebagai staf]
+  Pastikan akun tersebut tidak hanya dibuat di Supabase Authentication, tetapi juga sudah didaftarkan baris profilnya di tabel \texttt{user\_profiles} dengan status \texttt{is\_active = true}. Hubungi Owner atau Administrator sistem.
+
+  \item[Tiba-tiba keluar ke halaman login saat sedang bekerja di dashboard]
+  Hal ini normal terjadi apabila sesi 30 menit telah berakhir atau belum ada pembaruan sesi. Silakan login kembali untuk memulai sesi baru selama 30 menit.
+
+  \item[Perubahan menu atau harga di Admin belum terlihat di halaman pengunjung]
+  Muat ulang halaman (\textit{refresh}) pada peramban pengunjung. Setiap penyimpanan di admin memicu pembaruan cache otomatis (\textit{On-Demand Revalidation}) untuk rute \texttt{/}, \texttt{/menu}, dan \texttt{/reservasi}.
+
+  \item[Pengunjung gagal mengirim formulir reservasi dengan pesan kesalahan batas pengajuan]
+  Sistem menolak pengajuan sementara jika terdapat lebih dari 5 permintaan dalam 10 menit dari jaringan yang sama atau 3 permintaan dalam 1 jam dari nomor WhatsApp yang sama. Minta pengunjung menunggu atau mengonfirmasi langsung lewat DM Instagram.
+
+  \item[Foto menu gagal diunggah dari perangkat]
+  Pastikan berkas berformat gambar yang didukung peramban (JPG, PNG, WebP). Jika peramban mengalami kendala kompresi, gunakan kolom \textit{URL Foto Cadangan} dengan tautan HTTPS yang valid.
+\end{description}
+
+\end{document}

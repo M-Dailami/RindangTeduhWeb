@@ -20,9 +20,9 @@ export default async function ReservationPage() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-night text-warm-cream">
+    <div className="glass-page min-h-screen flex flex-col text-warm-cream">
       <Navbar />
-      <main className="flex-1">
+      <main className="motion-enter flex-1">
         <ReservationClient
           rules={rules}
           instagramUrl={settings.instagramUrl}

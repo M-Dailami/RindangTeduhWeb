@@ -1,5 +1,8 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
@@ -25,7 +28,6 @@ import {
   Save,
   QrCode,
   ListOrdered,
-  Shield,
   Search,
   Copy,
   LogOut,
@@ -353,15 +355,13 @@ export function AdminClient({
     currentUser.role === "DEVELOPER";
 
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col font-sans">
+    <div className="glass-page min-h-screen text-ink flex flex-col font-sans">
       {/* CMS TOP BAR */}
-      <header className="bg-forest-night text-warm-cream border-b border-canopy px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
+      <header className="glass-header text-warm-cream px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-deep-forest border border-moss flex items-center justify-center text-matcha-mist">
-            <Shield className="w-4 h-4" aria-hidden="true" />
-          </div>
+          <BrandLogo className="size-11" />
           <div>
-            <h1 className="font-serif text-sm sm:text-base font-bold text-warm-cream tracking-wide">
+            <h1 className="text-sm sm:text-base font-bold text-warm-cream tracking-wide">
               Rindang Teduh CMS Admin
             </h1>
             <span className="text-[10px] text-moss tracking-wider uppercase">
@@ -389,6 +389,8 @@ export function AdminClient({
             <span>{remainingMinutes}m</span>
           </div>
 
+          <ThemeToggle />
+
           {/* Official Logout Button */}
           <button
             type="button"
@@ -411,16 +413,16 @@ export function AdminClient({
       )}
 
       {/* MAIN LAYOUT */}
-      <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+      <div className="motion-enter flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         {/* TABS NAVIGATION */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#DDD6C6] pb-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-edge pb-3">
           <button
             type="button"
             onClick={() => setActiveTab("cashier")}
             className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
               activeTab === "cashier"
                 ? "bg-deep-forest text-warm-cream shadow-sm"
-                : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                : "bg-control text-ink border border-edge hover:bg-recessed"
             }`}
           >
             <ToggleRight className="w-4 h-4" />
@@ -433,7 +435,7 @@ export function AdminClient({
             className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
               activeTab === "reservations"
                 ? "bg-deep-forest text-warm-cream shadow-sm"
-                : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                : "bg-control text-ink border border-edge hover:bg-recessed"
             }`}
           >
             <Calendar className="w-4 h-4" />
@@ -448,7 +450,7 @@ export function AdminClient({
                 className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
                   activeTab === "menu"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
-                    : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                    : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Coffee className="w-4 h-4" />
@@ -461,7 +463,7 @@ export function AdminClient({
                 className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
                   activeTab === "rules"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
-                    : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                    : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Settings className="w-4 h-4" />
@@ -474,7 +476,7 @@ export function AdminClient({
                 className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
                   activeTab === "settings"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
-                    : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                    : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Edit className="w-4 h-4" />
@@ -487,7 +489,7 @@ export function AdminClient({
                 className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
                   activeTab === "qr"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
-                    : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                    : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <QrCode className="w-4 h-4" />
@@ -500,7 +502,7 @@ export function AdminClient({
                 className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
                   activeTab === "logs"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
-                    : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                    : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <ListOrdered className="w-4 h-4" />
@@ -513,9 +515,9 @@ export function AdminClient({
         {/* TAB 1: FAST CASHIER STOCK TOGGLE (PRD-F-16) */}
         {activeTab === "cashier" && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-xl border border-[#DDD6C6] shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="glass-panel p-6 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h2 className="font-serif text-xl font-bold text-ink">
+                <h2 className="text-xl font-bold text-ink">
                   Panel Cepat Stok Menu (Kasir)
                 </h2>
                 <p className="text-xs text-muted-ink mt-1">
@@ -525,7 +527,7 @@ export function AdminClient({
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-ink">Dioperasikan sebagai:</span>
-                <span className="px-2.5 py-1 rounded bg-[#EAE5D9] text-ink font-semibold text-xs">
+                <span className="px-2.5 py-1 rounded bg-recessed text-ink font-semibold text-xs">
                   {currentUser.fullName} ({currentUser.role})
                 </span>
               </div>
@@ -535,7 +537,7 @@ export function AdminClient({
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white p-4 rounded-xl border border-[#DDD6C6] shadow-sm flex items-center justify-between gap-3 hover:border-moss/60 transition-colors"
+                  className="glass-panel p-4 rounded-2xl flex items-center justify-between gap-3 hover:border-moss/60 transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     {item.imageUrl ? (
@@ -544,16 +546,16 @@ export function AdminClient({
                         alt={item.name}
                         width={52}
                         height={52}
-                        className="w-13 h-13 rounded-lg object-cover bg-[#EAE5D9] border"
+                        className="w-13 h-13 rounded-lg object-cover bg-recessed border"
                       />
                     ) : (
-                      <div className="w-13 h-13 rounded-lg bg-[#EAE5D9] border border-[#DDD6C6] flex items-center justify-center text-moss font-bold text-xs uppercase">
+                      <div className="w-13 h-13 rounded-lg bg-recessed border border-edge flex items-center justify-center text-moss font-bold text-xs uppercase">
                         {item.name.slice(0, 2)}
                       </div>
                     )}
                     <div>
                       <h3 className="font-medium text-sm text-ink">{item.name}</h3>
-                      <span className="text-xs text-muted-ink font-mono">
+                      <span className="text-xs text-muted-ink tabular-nums">
                         Rp {item.price.toLocaleString("id-ID")}
                       </span>
                     </div>
@@ -585,10 +587,10 @@ export function AdminClient({
         {/* TAB 2: RESERVATIONS LIST & PROCESSING (PRD-F-17) */}
         {activeTab === "reservations" && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-xl border border-[#DDD6C6] shadow-sm space-y-4">
+            <div className="glass-panel p-6 rounded-[1.5rem] space-y-4">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="font-serif text-xl font-bold text-ink">
+                  <h2 className="text-xl font-bold text-ink">
                     Daftar Permintaan Reservasi
                   </h2>
                   <p className="text-xs text-muted-ink">
@@ -605,14 +607,14 @@ export function AdminClient({
                       placeholder="Cari kode booking / nama..."
                       value={resSearchQuery}
                       onChange={(e) => setResSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 rounded-md border border-[#DDD6C6] text-xs min-h-[40px]"
+                      className="w-full pl-9 pr-3 py-2 rounded-md border border-edge text-xs min-h-[40px]"
                     />
                   </div>
 
                   <select
                     value={resStatusFilter}
                     onChange={(e) => setResStatusFilter(e.target.value)}
-                    className="border border-[#DDD6C6] rounded-md px-3 py-2 text-xs min-h-[40px] font-medium"
+                    className="border border-edge rounded-md px-3 py-2 text-xs min-h-[40px] font-medium"
                   >
                     <option value="ALL">Semua Status</option>
                     <option value="PENDING">PENDING</option>
@@ -626,9 +628,9 @@ export function AdminClient({
             </div>
 
             {/* Reservations Table */}
-            <div className="bg-white rounded-xl border border-[#DDD6C6] overflow-x-auto shadow-sm">
+            <div className="glass-panel rounded-[1.5rem] overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#EAE5D9] text-muted-ink uppercase font-semibold border-b border-[#DDD6C6]">
+                <thead className="bg-recessed text-muted-ink uppercase font-semibold border-b border-edge">
                   <tr>
                     <th className="p-3.5">Kode Booking</th>
                     <th className="p-3.5">Pemesan</th>
@@ -639,7 +641,7 @@ export function AdminClient({
                     <th className="p-3.5 text-right">Aksi Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDD6C6]">
+                <tbody className="divide-y divide-edge">
                   {filteredReservations.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="p-8 text-center text-muted-ink">
@@ -649,12 +651,12 @@ export function AdminClient({
                   ) : (
                     filteredReservations.map((r) => (
                       <tr key={r.id} className="hover:bg-amber-50/40">
-                        <td className="p-3.5 font-mono font-bold text-deep-forest">
+                        <td className="p-3.5 tabular-nums font-bold text-accent">
                           {r.bookingCode}
                         </td>
                         <td className="p-3.5">
                           <strong className="block text-ink">{r.customerName}</strong>
-                          <span className="text-muted-ink font-mono">{r.customerPhone}</span>
+                          <span className="text-muted-ink tabular-nums">{r.customerPhone}</span>
                           {r.customerNotes && (
                             <span className="block text-[11px] text-muted-ink/80 italic mt-0.5 max-w-xs">
                               Note: {r.customerNotes}
@@ -663,12 +665,12 @@ export function AdminClient({
                         </td>
                         <td className="p-3.5">
                           <span>{r.bookingDate}</span>
-                          <span className="block text-muted-ink font-mono">
+                          <span className="block text-muted-ink tabular-nums">
                             {r.bookingTime} ({r.durationHours} Jam)
                           </span>
                         </td>
                         <td className="p-3.5 font-bold">{r.guestCount} Orang</td>
-                        <td className="p-3.5 font-mono font-bold">
+                        <td className="p-3.5 tabular-nums font-bold">
                           Rp {r.estimatedPrice.toLocaleString("id-ID")}
                         </td>
                         <td className="p-3.5">
@@ -713,7 +715,7 @@ export function AdminClient({
                               <button
                                 type="button"
                                 onClick={() => handleUpdateResStatus(r.id, "COMPLETED")}
-                                className="px-2.5 py-1.5 rounded bg-deep-forest text-warm-cream font-medium hover:bg-moss transition-colors min-h-[36px]"
+                                className="px-2.5 py-1.5 rounded bg-deep-forest text-warm-cream font-medium hover:bg-[#335943] transition-colors min-h-[36px]"
                               >
                                 Tandai Selesai
                               </button>
@@ -723,7 +725,7 @@ export function AdminClient({
                               <button
                                 type="button"
                                 onClick={() => handleUpdateResStatus(r.id, "PENDING")}
-                                className="px-2 py-1 rounded border border-[#DDD6C6] text-muted-ink hover:text-ink min-h-[36px]"
+                                className="px-2 py-1 rounded border border-edge text-muted-ink hover:text-ink min-h-[36px]"
                               >
                                 Reset Pending
                               </button>
@@ -743,8 +745,8 @@ export function AdminClient({
         {activeTab === "menu" && canEditEverything && (
           <div className="space-y-8">
             {/* Categories Management */}
-            <div className="bg-white p-6 rounded-xl border border-[#DDD6C6] shadow-sm space-y-4">
-              <h2 className="font-serif text-lg font-bold text-ink">
+            <div className="glass-panel p-6 rounded-[1.5rem] space-y-4">
+              <h2 className="text-lg font-bold text-ink">
                 Kelola Kategori Menu
               </h2>
 
@@ -752,7 +754,7 @@ export function AdminClient({
                 {categories.map((cat) => (
                   <div
                     key={cat.id}
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-paper border border-[#DDD6C6] text-xs font-semibold"
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-paper border border-edge text-xs font-semibold"
                   >
                     <span>{cat.name}</span>
                     <button
@@ -774,12 +776,12 @@ export function AdminClient({
                   placeholder="Nama Kategori Baru..."
                   value={newCategoryName}
                   onChange={(e) => setNewCategoryName(e.target.value)}
-                  className="flex-1 px-3 py-2 text-xs rounded border border-[#DDD6C6] min-h-[44px]"
+                  className="flex-1 px-3 py-2 text-xs rounded border border-edge min-h-[44px]"
                   required
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-forest-night text-warm-cream rounded text-xs font-semibold hover:bg-deep-forest min-h-[44px]"
+                  className="px-4 py-2 bg-forest-night text-warm-cream rounded text-xs font-semibold hover:bg-recessed min-h-[44px]"
                 >
                   Tambah Kategori
                 </button>
@@ -787,10 +789,10 @@ export function AdminClient({
             </div>
 
             {/* Menu Items CRUD */}
-            <div className="bg-white p-6 rounded-xl border border-[#DDD6C6] shadow-sm space-y-6">
+            <div className="glass-panel p-6 rounded-[1.5rem] space-y-6">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                  <h2 className="font-serif text-xl font-bold text-ink">
+                  <h2 className="text-xl font-bold text-ink">
                     Daftar Item Menu ({items.length})
                   </h2>
                   <p className="text-xs text-muted-ink">
@@ -804,7 +806,7 @@ export function AdminClient({
                     setCompressedImage(null);
                     setIsNewItemModalOpen(true);
                   }}
-                  className="px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest flex items-center gap-2 min-h-[44px]"
+                  className="px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-recessed flex items-center gap-2 min-h-[44px]"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Tambah Menu Baru</span>
@@ -814,7 +816,7 @@ export function AdminClient({
               {/* Table of items */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#EAE5D9] text-muted-ink uppercase font-semibold">
+                  <thead className="bg-recessed text-muted-ink uppercase font-semibold">
                     <tr>
                       <th className="p-3">Foto</th>
                       <th className="p-3">Nama Menu</th>
@@ -825,7 +827,7 @@ export function AdminClient({
                       <th className="p-3 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DDD6C6]">
+                  <tbody className="divide-y divide-edge">
                     {items.map((item) => {
                       const cat = categories.find((c) => c.id === item.categoryId);
                       return (
@@ -837,10 +839,10 @@ export function AdminClient({
                                 alt={item.name}
                                 width={44}
                                 height={44}
-                                className="w-11 h-11 rounded object-cover bg-[#EAE5D9] border"
+                                className="w-11 h-11 rounded object-cover bg-recessed border"
                               />
                             ) : (
-                              <div className="w-11 h-11 rounded bg-[#EAE5D9] border border-[#DDD6C6] flex items-center justify-center text-moss font-bold text-xs uppercase">
+                              <div className="w-11 h-11 rounded bg-recessed border border-edge flex items-center justify-center text-moss font-bold text-xs uppercase">
                                 {item.name.slice(0, 2)}
                               </div>
                             )}
@@ -854,12 +856,12 @@ export function AdminClient({
                           <td className="p-3 font-medium text-muted-ink">
                             {cat ? cat.name : "-"}
                           </td>
-                          <td className="p-3 font-mono font-bold text-ink">
+                          <td className="p-3 tabular-nums font-bold text-ink">
                             Rp {item.price.toLocaleString("id-ID")}
                           </td>
                           <td className="p-3">
                             {item.isFeatured ? (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-moss/20 text-deep-forest">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-moss/20 text-accent">
                                 Rekomendasi
                               </span>
                             ) : (
@@ -884,7 +886,7 @@ export function AdminClient({
                                 setEditingItem(item);
                                 setCompressedImage(null);
                               }}
-                              className="px-2.5 py-1.5 rounded border border-[#DDD6C6] hover:bg-paper min-h-[36px]"
+                              className="px-2.5 py-1.5 rounded border border-edge hover:bg-paper min-h-[36px]"
                             >
                               Edit
                             </button>
@@ -907,8 +909,8 @@ export function AdminClient({
             {/* Modal Edit / Add Item with Client-Side WebP Compression */}
             {(editingItem || isNewItemModalOpen) && (
               <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-                <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto border border-[#DDD6C6] shadow-2xl">
-                  <h3 className="font-serif text-xl font-bold text-ink">
+                <div className="motion-pop glass-panel glass-dialog rounded-[1.5rem] max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+                  <h3 className="text-xl font-bold text-ink">
                     {editingItem ? "Edit Item Menu" : "Tambah Item Menu Baru"}
                   </h3>
 
@@ -975,7 +977,7 @@ export function AdminClient({
                         type="number"
                         name="price"
                         defaultValue={editingItem?.price || 15000}
-                        className="w-full px-3 py-2 border rounded font-mono"
+                        className="w-full px-3 py-2 border rounded tabular-nums"
                         required
                       />
                     </div>
@@ -991,9 +993,9 @@ export function AdminClient({
                     </div>
 
                     {/* CLIENT-SIDE WEBP COMPRESSION FILE UPLOADER (PRD 7.2) */}
-                    <div className="p-3.5 bg-paper rounded-xl border border-[#DDD6C6] space-y-2.5">
+                    <div className="p-3.5 bg-paper rounded-xl border border-edge space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-deep-forest block">
+                        <span className="font-semibold text-accent block">
                           Unggah Foto (Kompresi WebP Otomatis &lt; 150 KB)
                         </span>
                         {compressedImage && (
@@ -1008,7 +1010,7 @@ export function AdminClient({
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={isCompressing}
-                          className="px-3.5 py-2 rounded-lg bg-deep-forest text-warm-cream hover:bg-moss flex items-center gap-2 transition-colors min-h-[38px]"
+                          className="px-3.5 py-2 rounded-lg bg-deep-forest text-warm-cream hover:bg-[#335943] flex items-center gap-2 transition-colors min-h-[38px]"
                         >
                           <Upload className="w-4 h-4" />
                           <span>{isCompressing ? "Mengompresi..." : "Pilih File Foto"}</span>
@@ -1049,7 +1051,7 @@ export function AdminClient({
                           name="imageUrl"
                           defaultValue={editingItem?.imageUrl || ""}
                           placeholder="https://..."
-                          className="w-full px-3 py-1.5 border rounded font-mono text-xs"
+                          className="w-full px-3 py-1.5 border rounded tabular-nums text-xs"
                         />
                       </div>
                     </div>
@@ -1098,7 +1100,7 @@ export function AdminClient({
                       </button>
                       <button
                         type="submit"
-                        className="px-5 py-2 bg-forest-night text-warm-cream font-semibold rounded hover:bg-deep-forest min-h-[44px]"
+                        className="px-5 py-2 bg-forest-night text-warm-cream font-semibold rounded hover:bg-recessed min-h-[44px]"
                       >
                         Simpan Menu
                       </button>
@@ -1114,10 +1116,10 @@ export function AdminClient({
         {activeTab === "rules" && canEditEverything && (
           <form
             onSubmit={handleSaveRules}
-            className="bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD6C6] shadow-sm space-y-6"
+            className="glass-panel p-6 sm:p-8 rounded-[1.5rem] space-y-6"
           >
             <div>
-              <h2 className="font-serif text-xl font-bold text-ink">
+              <h2 className="text-xl font-bold text-ink">
                 CMS Pengaturan Parameter Reservasi Dinamis
               </h2>
               <p className="text-xs text-muted-ink mt-1">
@@ -1127,7 +1129,7 @@ export function AdminClient({
             </div>
 
             {/* Toggle Booking Open */}
-            <div className="p-4 rounded-xl bg-paper border border-[#DDD6C6] flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-paper border border-edge flex items-center justify-between">
               <div>
                 <strong className="block text-sm text-ink">Status Penerimaan Reservasi</strong>
                 <span className="text-xs text-muted-ink">
@@ -1157,7 +1159,7 @@ export function AdminClient({
                   type="number"
                   value={rules.minGuests}
                   onChange={(e) => setRules({ ...rules, minGuests: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DDD6C6] font-mono min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-edge tabular-nums min-h-[44px]"
                   required
                 />
               </div>
@@ -1170,7 +1172,7 @@ export function AdminClient({
                   type="number"
                   value={rules.maxGuests}
                   onChange={(e) => setRules({ ...rules, maxGuests: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DDD6C6] font-mono min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-edge tabular-nums min-h-[44px]"
                   required
                 />
               </div>
@@ -1218,14 +1220,14 @@ export function AdminClient({
                     rows={2}
                     value={rules.overCapacityNote}
                     onChange={(e) => setRules({ ...rules, overCapacityNote: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#DDD6C6] text-xs"
+                    className="w-full px-3.5 py-2 rounded-lg border border-edge text-xs"
                   />
                 </div>
               )}
             </div>
 
             {/* Formula Tarif */}
-            <div className="pt-4 border-t border-[#DDD6C6] space-y-4">
+            <div className="pt-4 border-t border-edge space-y-4">
               <span className="text-xs uppercase font-bold tracking-wider text-ink block">
                 Formula Rumus Estimasi Biaya
               </span>
@@ -1241,7 +1243,7 @@ export function AdminClient({
                     onChange={(e) =>
                       setRules({ ...rules, pricePerPerson: Number(e.target.value) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded border border-[#DDD6C6] font-mono min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded border border-edge tabular-nums min-h-[44px]"
                   />
                 </div>
 
@@ -1255,7 +1257,7 @@ export function AdminClient({
                     onChange={(e) =>
                       setRules({ ...rules, pricePerHour: Number(e.target.value) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded border border-[#DDD6C6] font-mono min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded border border-edge tabular-nums min-h-[44px]"
                   />
                 </div>
 
@@ -1267,14 +1269,14 @@ export function AdminClient({
                     type="number"
                     value={rules.baseFee}
                     onChange={(e) => setRules({ ...rules, baseFee: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded border border-[#DDD6C6] font-mono min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded border border-edge tabular-nums min-h-[44px]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Syarat & Ketentuan Teks */}
-            <div className="pt-4 border-t border-[#DDD6C6]">
+            <div className="pt-4 border-t border-edge">
               <label className="block text-xs uppercase font-semibold text-muted-ink mb-2">
                 Teks Ketentuan Reservasi (1 baris per poin):
               </label>
@@ -1287,13 +1289,13 @@ export function AdminClient({
                     termsAndConditions: e.target.value.split("\n").filter((t) => t.trim() !== ""),
                   })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#DDD6C6] text-xs font-mono"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-edge text-xs tabular-nums"
               />
             </div>
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest min-h-[44px] flex items-center gap-2"
+              className="px-6 py-3 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-recessed min-h-[44px] flex items-center gap-2"
             >
               <Save className="w-4 h-4" />
               <span>Simpan Perubahan Aturan Reservasi</span>
@@ -1305,10 +1307,10 @@ export function AdminClient({
         {activeTab === "settings" && canEditEverything && (
           <form
             onSubmit={handleSaveSettings}
-            className="bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD6C6] shadow-sm space-y-6"
+            className="glass-panel p-6 sm:p-8 rounded-[1.5rem] space-y-6"
           >
             <div>
-              <h2 className="font-serif text-xl font-bold text-ink">
+              <h2 className="text-xl font-bold text-ink">
                 CMS Profil Kafe, Jam Buka & Narasi
               </h2>
               <p className="text-xs text-muted-ink mt-1">
@@ -1398,7 +1400,7 @@ export function AdminClient({
             </div>
 
             {/* Operating Hours */}
-            <div className="pt-4 border-t border-[#DDD6C6] space-y-3">
+            <div className="pt-4 border-t border-edge space-y-3">
               <span className="text-xs uppercase font-bold tracking-wider text-ink block">
                 Jam Operasional
               </span>
@@ -1419,7 +1421,7 @@ export function AdminClient({
                         },
                       })
                     }
-                    className="w-full px-3 py-2 border rounded text-xs font-mono min-h-[40px]"
+                    className="w-full px-3 py-2 border rounded text-xs tabular-nums min-h-[40px]"
                   />
                 </div>
 
@@ -1439,7 +1441,7 @@ export function AdminClient({
                         },
                       })
                     }
-                    className="w-full px-3 py-2 border rounded text-xs font-mono min-h-[40px]"
+                    className="w-full px-3 py-2 border rounded text-xs tabular-nums min-h-[40px]"
                   />
                 </div>
 
@@ -1466,7 +1468,7 @@ export function AdminClient({
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest min-h-[44px] flex items-center gap-2"
+              className="px-6 py-3 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-recessed min-h-[44px] flex items-center gap-2"
             >
               <Save className="w-4 h-4" />
               <span>Simpan Profil Cafe</span>
@@ -1476,21 +1478,24 @@ export function AdminClient({
 
         {/* TAB 6: QR CODE & NFC GENERATOR (PRD-F-18 & PRD-F-04) */}
         {activeTab === "qr" && canEditEverything && (
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#DDD6C6] shadow-sm space-y-8">
-            <div>
-              <h2 className="font-serif text-xl font-bold text-ink">
-                Generator QR Code Meja & Pemrograman Tag NFC
-              </h2>
-              <p className="text-xs text-muted-ink mt-1">
-                Unduh gambar QR code siap cetak untuk ditempel di meja kafe, atau salin URL permanen
-                untuk dituliskan ke dalam stiker keping NFC.
-              </p>
+          <div className="glass-panel p-6 sm:p-8 rounded-[1.5rem] space-y-8">
+            <div className="flex items-start gap-4">
+              <BrandLogo className="size-12" alt="Rindang Teduh Warkop" />
+              <div>
+                <h2 className="text-xl font-bold text-ink">
+                  Generator QR Code Meja & Pemrograman Tag NFC
+                </h2>
+                <p className="text-xs text-muted-ink mt-1">
+                  Unduh gambar QR code siap cetak untuk ditempel di meja kafe, atau salin URL permanen
+                  untuk dituliskan ke dalam stiker keping NFC.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* QR Code Menu Digital */}
-              <div className="p-6 rounded-xl border border-[#DDD6C6] bg-paper flex flex-col items-center text-center space-y-4">
-                <span className="text-xs uppercase tracking-wider font-bold text-deep-forest">
+              <div className="p-6 rounded-xl border border-edge bg-paper flex flex-col items-center text-center space-y-4">
+                <span className="text-xs uppercase tracking-wider font-bold text-accent">
                   QR Code Menu Digital (/menu)
                 </span>
 
@@ -1512,7 +1517,7 @@ export function AdminClient({
                   <a
                     href={qrMenuDataUrl}
                     download="qrcode-menu-rindang-teduh.png"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest min-h-[44px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-recessed min-h-[44px]"
                   >
                     <span>Unduh Gambar QR Menu</span>
                   </a>
@@ -1524,7 +1529,7 @@ export function AdminClient({
                       navigator.clipboard.writeText(url);
                       showToast("Tautan NFC /menu berhasil disalin.");
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-[#DDD6C6] bg-white text-ink text-xs font-semibold hover:bg-[#EAE5D9] min-h-[44px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-edge bg-control text-ink text-xs font-semibold hover:bg-recessed min-h-[44px]"
                   >
                     <Copy className="w-4 h-4 text-moss" />
                     <span>Salin URL Tag NFC Meja</span>
@@ -1533,8 +1538,8 @@ export function AdminClient({
               </div>
 
               {/* QR Code Reservasi */}
-              <div className="p-6 rounded-xl border border-[#DDD6C6] bg-paper flex flex-col items-center text-center space-y-4">
-                <span className="text-xs uppercase tracking-wider font-bold text-deep-forest">
+              <div className="p-6 rounded-xl border border-edge bg-paper flex flex-col items-center text-center space-y-4">
+                <span className="text-xs uppercase tracking-wider font-bold text-accent">
                   QR Code Reservasi Ruangan (/reservasi)
                 </span>
 
@@ -1556,7 +1561,7 @@ export function AdminClient({
                   <a
                     href={qrRsvpDataUrl}
                     download="qrcode-reservasi-rindang-teduh.png"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest min-h-[44px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-recessed min-h-[44px]"
                   >
                     <span>Unduh Gambar QR Reservasi</span>
                   </a>
@@ -1568,7 +1573,7 @@ export function AdminClient({
                       navigator.clipboard.writeText(url);
                       showToast("Tautan NFC /reservasi berhasil disalin.");
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-[#DDD6C6] bg-white text-ink text-xs font-semibold hover:bg-[#EAE5D9] min-h-[44px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-edge bg-control text-ink text-xs font-semibold hover:bg-recessed min-h-[44px]"
                   >
                     <Copy className="w-4 h-4 text-moss" />
                     <span>Salin URL Tag NFC Reservasi</span>
@@ -1581,24 +1586,24 @@ export function AdminClient({
 
         {/* TAB 7: AUDIT LOGS (PRD-F-19) */}
         {activeTab === "logs" && canEditEverything && (
-          <div className="bg-white p-6 rounded-xl border border-[#DDD6C6] shadow-sm space-y-4">
-            <h2 className="font-serif text-lg font-bold text-ink">
+          <div className="glass-panel p-6 rounded-[1.5rem] space-y-4">
+            <h2 className="text-lg font-bold text-ink">
               Log Keamanan, Percobaan Login & Jejak Audit Sistem
             </h2>
-            <div className="divide-y divide-[#DDD6C6]">
+            <div className="divide-y divide-edge">
               {logs.map((log) => (
                 <div key={log.id} className="py-3 flex items-start justify-between gap-4 text-xs">
                   <div>
-                    <span className="font-semibold text-deep-forest">{log.userName}</span>{" "}
+                    <span className="font-semibold text-accent">{log.userName}</span>{" "}
                     <span className="text-[10px] uppercase font-bold text-moss">
                       [{log.userRole}]
                     </span>
                     <p className="text-ink mt-0.5">{log.description}</p>
-                    <span className="text-[10px] text-muted-ink font-mono mt-0.5 block">
+                    <span className="text-[10px] text-muted-ink tabular-nums mt-0.5 block">
                       IP: {log.ipAddress || "127.0.0.1"} | Device: {log.userAgent || "Browser"}
                     </span>
                   </div>
-                  <span className="text-[11px] text-muted-ink font-mono shrink-0">
+                  <span className="text-[11px] text-muted-ink tabular-nums shrink-0">
                     {new Date(log.createdAt).toLocaleString("id-ID")}
                   </span>
                 </div>

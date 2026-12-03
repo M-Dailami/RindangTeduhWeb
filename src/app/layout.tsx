@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { siteUrl } from "@/lib/site";
+import { brandLogoSrc } from "@/components/BrandLogo";
 import "./globals.css";
 
 const siteTitle = "Rindang Teduh Warkop - Profil Kafe, Menu Digital & Reservasi";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Rindang Teduh Warkop",
   },
   description: siteDescription,
+  icons: { icon: { url: brandLogoSrc, type: "image/jpeg" }, apple: brandLogoSrc },
   keywords: [
     "Rindang Teduh",
     "Warkop Polimedia",
@@ -55,20 +57,30 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const initializeTheme = `(() => {
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    let stored;
+    try { stored = localStorage.getItem("rindang-teduh-theme"); } catch {}
+    document.documentElement.dataset.theme =
+      stored === "light" || stored === "dark" ? stored : system.matches ? "dark" : "light";
+  }
+  apply();
+  system.addEventListener("change", apply);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "rindang-teduh-theme" || event.key === null) apply();
+  });
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       </head>
       <body className="font-sans antialiased bg-forest-night text-warm-cream selection:bg-moss selection:text-paper">
         {children}

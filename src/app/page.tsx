@@ -24,12 +24,12 @@ export default async function HomePage() {
       : menuItems.slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-night text-warm-cream">
+    <div className="glass-page min-h-screen flex flex-col text-warm-cream">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="motion-enter flex-1">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden pt-12 pb-20 md:py-24 border-b border-canopy">
+        <section className="glass-hero relative overflow-hidden pt-12 pb-20 md:py-24 border-b border-canopy">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               {/* Left Column: Narrative & CTA */}
@@ -38,7 +38,7 @@ export default async function HomePage() {
                   {settings.tagline ? settings.cafeName.toUpperCase() : "RINDANG TEDUH WARKOP"}
                 </span>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-warm-cream leading-[1.15]">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-warm-cream leading-[1.15]">
                   {settings.tagline.includes(",") ? (
                     <>
                       {settings.tagline.split(",")[0]},
@@ -59,17 +59,17 @@ export default async function HomePage() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                   <Link
                     href="/menu"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-wider uppercase rounded-md bg-deep-forest border border-moss/80 text-warm-cream hover:bg-moss hover:text-forest-night transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-matcha-mist"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-wider uppercase glass-action rounded-full text-warm-cream min-h-[44px] focus-visible:ring-2 focus-visible:ring-matcha-mist"
                   >
-                    <span>Lihat Menu Digital</span>
+                    <span>Lihat menu</span>
                     <ArrowRight className="w-4 h-4 text-matcha-mist" aria-hidden="true" />
                   </Link>
 
                   <Link
                     href="/reservasi"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-wider uppercase rounded-md border border-moss/50 text-warm-cream/90 hover:bg-canopy hover:border-matcha-mist hover:text-warm-cream transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-matcha-mist"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-wider uppercase glass-action glass-action-secondary rounded-full text-warm-cream min-h-[44px] focus-visible:ring-2 focus-visible:ring-matcha-mist"
                   >
-                    <span>Hitung Estimasi Reservasi</span>
+                    <span>Hitung biaya reservasi</span>
                     <ArrowRight className="w-4 h-4 text-moss" aria-hidden="true" />
                   </Link>
                 </div>
@@ -77,7 +77,7 @@ export default async function HomePage() {
 
               {/* Right Column: Hero Visual Container (Matching Reference) */}
               <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden border border-moss/40 bg-canopy shadow-2xl">
+                <div className="glass-panel relative rounded-[1.75rem] overflow-hidden">
                   {/* Hero Image */}
                   <div className="relative aspect-[4/3] w-full bg-deep-forest overflow-hidden">
                     <img
@@ -86,14 +86,14 @@ export default async function HomePage() {
                       width={1200}
                       height={900}
                       fetchPriority="high"
-                      className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-canopy via-transparent to-transparent opacity-80" />
                   </div>
 
-                  {/* Caption Card at Bottom */}
-                  <div className="p-5 bg-canopy border-t border-moss/20">
-                    <h2 className="text-sm font-serif font-bold text-warm-cream tracking-wide">
+                  {/* Caption */}
+                  <div className="glass-panel glass-caption relative mx-3 mb-3 -mt-12 rounded-2xl p-5">
+                    <h2 className="text-sm font-bold text-warm-cream tracking-wide">
                       {settings.heroCaptionTitle}
                     </h2>
                     <p className="text-xs text-warm-cream/70 mt-1 leading-relaxed">
@@ -107,7 +107,7 @@ export default async function HomePage() {
         </section>
 
         {/* CERITA RUANG SECTION */}
-        <section className="py-20 bg-forest-night border-b border-canopy">
+        <section className="py-20 border-b border-canopy">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               {/* Left Column: Story & Badges */}
@@ -116,7 +116,7 @@ export default async function HomePage() {
                   CERITA RUANG
                 </span>
 
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-warm-cream leading-snug">
+                <h2 className="text-3xl sm:text-4xl font-bold text-warm-cream leading-snug">
                   {settings.storyTitle}
                 </h2>
 
@@ -139,11 +139,11 @@ export default async function HomePage() {
 
               {/* Right Column: Feature Cards */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="p-6 rounded-xl bg-canopy border border-moss/30 space-y-2.5">
+                <div className="glass-panel p-6 rounded-[1.5rem] space-y-2.5">
                   <div className="w-10 h-10 rounded-lg bg-deep-forest flex items-center justify-center text-matcha-mist">
                     <Coffee className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-serif font-bold text-warm-cream">
+                  <h3 className="text-base font-bold text-warm-cream">
                     Racikan Kopi Otentik
                   </h3>
                   <p className="text-xs sm:text-sm text-warm-cream/75 leading-relaxed">
@@ -152,11 +152,11 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-xl bg-canopy border border-moss/30 space-y-2.5">
+                <div className="glass-panel p-6 rounded-[1.5rem] space-y-2.5">
                   <div className="w-10 h-10 rounded-lg bg-deep-forest flex items-center justify-center text-matcha-mist">
                     <Wifi className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-serif font-bold text-warm-cream">
+                  <h3 className="text-base font-bold text-warm-cream">
                     Koneksi & Meja Luas
                   </h3>
                   <p className="text-xs sm:text-sm text-warm-cream/75 leading-relaxed">
@@ -170,13 +170,13 @@ export default async function HomePage() {
         </section>
 
         {/* SAJIAN PILIHAN HARI INI (WARM CREAM SECTION) */}
-        <section className="py-20 bg-warm-cream text-ink">
+        <section className="py-20 text-ink">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
               <span className="text-xs uppercase tracking-widest text-muted-ink font-semibold">
                 KATALOG RASA
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink">
+              <h2 className="text-3xl sm:text-4xl font-bold text-ink">
                 Sajian Pilihan Hari Ini
               </h2>
               <p className="text-xs sm:text-sm text-muted-ink">
@@ -189,11 +189,11 @@ export default async function HomePage() {
               {displayItems.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-paper rounded-xl overflow-hidden border border-[#DDD6C6] shadow-sm hover:shadow-md transition-shadow flex flex-col"
+                  className="glass-card-motion glass-panel rounded-[1.5rem] overflow-hidden hover:shadow-md flex flex-col"
                 >
                   {/* Image or Header Accent */}
                   {item.imageUrl ? (
-                    <div className="relative aspect-[4/3] w-full bg-[#EAE5D9] overflow-hidden">
+                    <div className="relative aspect-[4/3] w-full bg-recessed overflow-hidden">
                       <img
                         src={item.imageUrl}
                         alt={item.name}
@@ -209,7 +209,7 @@ export default async function HomePage() {
                     </div>
                   ) : (
                     <div className="p-6 pb-0 flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-lg bg-[#EAE5D9] flex items-center justify-center text-moss">
+                      <div className="w-10 h-10 rounded-lg bg-recessed flex items-center justify-center text-moss">
                         <Coffee className="w-5 h-5" aria-hidden="true" />
                       </div>
                       {item.badge && (
@@ -226,7 +226,7 @@ export default async function HomePage() {
                       <span className="text-[10px] tracking-wider uppercase font-semibold text-muted-ink block">
                         [ REKOMENDASI ]
                       </span>
-                      <h3 className="font-serif text-lg font-bold text-ink mt-1">
+                      <h3 className="text-lg font-bold text-ink mt-1">
                         {item.name}
                       </h3>
                       <p className="text-xs text-muted-ink mt-2 leading-relaxed">
@@ -235,7 +235,7 @@ export default async function HomePage() {
                     </div>
 
                     <div className="pt-4 border-t border-[#EAE5D9] flex items-center justify-between">
-                      <span className="text-base font-bold text-ink font-mono">
+                      <span className="text-base font-bold text-ink tabular-nums">
                         Rp {item.price.toLocaleString("id-ID")}
                       </span>
                       <span
@@ -260,7 +260,7 @@ export default async function HomePage() {
             <div className="mt-12 text-center">
               <Link
                 href="/menu"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold tracking-wider uppercase rounded-md bg-forest-night text-warm-cream hover:bg-deep-forest transition-colors min-h-[44px] focus-visible:ring-2 focus-visible:ring-forest-night"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold tracking-wider uppercase glass-action rounded-full text-warm-cream min-h-[44px] focus-visible:ring-2 focus-visible:ring-forest-night"
               >
                 <span>Lihat Seluruh Menu Digital</span>
                 <ArrowRight className="w-4 h-4 text-matcha-mist" aria-hidden="true" />
@@ -270,7 +270,7 @@ export default async function HomePage() {
         </section>
 
         {/* SIMULASI & BOOKING RUANG SECTION */}
-        <section className="py-20 bg-forest-night border-b border-canopy">
+        <section className="py-20 border-b border-canopy">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Left Column */}
@@ -278,7 +278,7 @@ export default async function HomePage() {
                 <span className="text-xs uppercase tracking-widest text-moss font-semibold block">
                   SIMULASI & BOOKING RUANG
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-warm-cream leading-snug">
+                <h2 className="text-3xl sm:text-4xl font-bold text-warm-cream leading-snug">
                   Rencanakan Acara Komunitas & Kumpul Bersama
                 </h2>
                 <p className="text-sm sm:text-base text-warm-cream/80 leading-relaxed max-w-xl">
@@ -290,14 +290,14 @@ export default async function HomePage() {
 
               {/* Right Column: Teaser Card */}
               <div className="lg:col-span-5">
-                <div className="p-8 rounded-2xl bg-canopy border border-moss/40 space-y-5">
+                <div className="glass-panel p-8 rounded-[1.5rem] space-y-5">
                   <span className="text-xs uppercase tracking-wider text-moss font-semibold block">
                     TARIF RESERVASI TERJANGKAU
                   </span>
 
                   <div>
                     <span className="text-sm text-warm-cream/70 block">Mulai</span>
-                    <span className="font-mono text-3xl font-bold text-warm-cream">
+                    <span className="tabular-nums text-3xl font-bold text-warm-cream">
                       Rp {rules.pricePerPerson.toLocaleString("id-ID")}
                     </span>
                     <span className="text-sm text-warm-cream/70 ml-2">/ orang</span>
@@ -310,7 +310,7 @@ export default async function HomePage() {
 
                   <Link
                     href="/reservasi"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase rounded-md bg-deep-forest border border-moss/60 text-warm-cream hover:bg-moss hover:text-forest-night transition-colors min-h-[44px]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-wider uppercase glass-action rounded-full text-warm-cream min-h-[44px]"
                   >
                     <span>Buka Kalkulator Reservasi</span>
                     <ArrowRight className="w-4 h-4 text-matcha-mist" aria-hidden="true" />
@@ -322,18 +322,18 @@ export default async function HomePage() {
         </section>
 
         {/* LOKASI & WAKTU SECTION */}
-        <section id="lokasi" className="scroll-mt-20 py-20 bg-forest-night">
+        <section id="lokasi" className="scroll-mt-20 py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div>
               <span className="text-xs uppercase tracking-widest text-moss font-semibold block">
                 LOKASI & WAKTU
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-warm-cream mt-2">
+              <h2 className="text-3xl sm:text-4xl font-bold text-warm-cream mt-2">
                 Temukan Kami di Bawah Naungan Rindang
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch rounded-2xl overflow-hidden border border-moss/30 bg-canopy">
+            <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch glass-panel rounded-[1.5rem] overflow-hidden">
               {/* Left Column: Details */}
               <div className="p-6 sm:p-8 flex flex-col justify-between space-y-8">
                 <div className="space-y-6">
@@ -358,7 +358,7 @@ export default async function HomePage() {
                         </span>
                       )}
                     </div>
-                    <ul className="text-xs sm:text-sm text-warm-cream/80 space-y-1 font-mono">
+                    <ul className="text-xs sm:text-sm text-warm-cream/80 space-y-1 tabular-nums">
                       <li>Senin - Jumat : {settings.operatingHours.weekday}</li>
                       <li>Sabtu - Minggu : {settings.operatingHours.weekend}</li>
                     </ul>
@@ -370,7 +370,7 @@ export default async function HomePage() {
                     href={settings.mapsLinkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-md bg-deep-forest border border-moss/60 text-warm-cream hover:bg-moss hover:text-forest-night transition-colors min-h-[44px]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase glass-action rounded-full text-warm-cream min-h-[44px]"
                   >
                     <span>Buka Google Maps</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -380,7 +380,7 @@ export default async function HomePage() {
                     href={settings.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-md border border-moss/40 text-warm-cream/90 hover:bg-canopy hover:border-matcha-mist transition-colors min-h-[44px]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider uppercase glass-action glass-action-secondary rounded-full text-warm-cream min-h-[44px]"
                   >
                     <span>Instagram @rindangteduh_</span>
                     <ExternalLink className="w-3.5 h-3.5 text-moss" aria-hidden="true" />
@@ -394,7 +394,7 @@ export default async function HomePage() {
                   <div className="w-14 h-14 rounded-full bg-deep-forest border border-moss flex items-center justify-center text-matcha-mist mx-auto">
                     <MapPin className="w-7 h-7" aria-hidden="true" />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-warm-cream">
+                  <h3 className="text-lg font-bold text-warm-cream">
                     {settings.cafeName}
                   </h3>
                   <p className="text-xs text-warm-cream/70 max-w-sm">

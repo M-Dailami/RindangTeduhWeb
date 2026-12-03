@@ -1,5 +1,7 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
+
 import React, { useState } from "react";
 import { ReservationRules, Reservation } from "@/types";
 import {
@@ -153,56 +155,52 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
 
   return (
     <div className="space-y-0">
-      {/* HEADER SECTION (DARK EDITORIAL) */}
-      <section className="bg-forest-night border-b border-canopy py-12 md:py-16">
+      <section className="py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-          <span className="text-xs uppercase tracking-widest text-moss font-semibold block">
-            SIMULASI & BOOKING RUANG KAFE
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-warm-cream">
-            Kalkulator Estimasi Biaya Reservasi
+          <h1 className="text-3xl sm:text-5xl font-bold text-warm-cream">
+            Kalkulator reservasi
           </h1>
           <p className="text-xs sm:text-sm text-warm-cream/75 max-w-xl">
-            Hitung biaya acara komunitas, kumpul keluarga, atau rapat kerja Anda secara transparan.
+            Cek perkiraan biaya untuk rapat, kumpul keluarga, atau acara komunitas.
           </p>
         </div>
       </section>
 
       {/* MAIN TWO-COLUMN SECTION (WARM CREAM SURFACE) */}
-      <section className="bg-warm-cream text-ink py-12 md:py-16">
+      <section className="text-ink pb-12 md:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* LEFT COLUMN: INFORMASI & KETENTUAN (DARK CARD) */}
-            <div className="lg:col-span-5 bg-canopy text-warm-cream p-6 sm:p-8 rounded-2xl border border-moss/40 shadow-md space-y-6">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-warm-cream border-b border-moss/30 pb-4">
-                Informasi & Ketentuan Acara
+            <div className="glass-panel lg:col-span-5 text-warm-cream p-6 sm:p-8 rounded-[1.5rem] space-y-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-warm-cream border-b border-moss/30 pb-4">
+                Tarif dan ketentuan
               </h2>
 
               {/* Box 1: Kapasitas Tempat Duduk */}
               <div className="p-4 rounded-xl bg-forest-night/80 border border-moss/30 space-y-1">
-                <span className="text-[10px] uppercase tracking-wider text-moss font-semibold block">
-                  KAPASITAS TEMPAT DUDUK
+                <span className="text-xs text-moss font-semibold block">
+                  Kapasitas
                 </span>
-                <p className="font-mono text-sm sm:text-base font-bold text-warm-cream">
-                  Min. {rules.minGuests} Orang - Maks. {rules.maxGuests} Orang
+                <p className="tabular-nums text-sm sm:text-base font-bold text-warm-cream">
+                  {rules.minGuests} sampai {rules.maxGuests} orang
                 </p>
               </div>
 
               {/* Box 2: Skema Tarif Dasar */}
               <div className="p-4 rounded-xl bg-forest-night/80 border border-moss/30 space-y-2">
-                <span className="text-[10px] uppercase tracking-wider text-moss font-semibold block">
-                  SKEMA TARIF DASAR
+                <span className="text-xs text-moss font-semibold block">
+                  Tarif
                 </span>
-                <ul className="text-xs sm:text-sm text-warm-cream/90 space-y-1 font-mono">
+                <ul className="text-xs sm:text-sm text-warm-cream/90 space-y-1 tabular-nums">
                   <li>
-                    • Biaya Peserta : Rp {rules.pricePerPerson.toLocaleString("id-ID")} / orang
+                    • Per orang: Rp {rules.pricePerPerson.toLocaleString("id-ID")} / orang
                   </li>
                   <li>
-                    • Biaya Durasi : Rp {rules.pricePerHour.toLocaleString("id-ID")} / jam
+                    • Per jam: Rp {rules.pricePerHour.toLocaleString("id-ID")} / jam
                   </li>
                   {rules.baseFee > 0 && (
                     <li>
-                      • Biaya Dasar Booking : Rp {rules.baseFee.toLocaleString("id-ID")}
+                      • Biaya dasar: Rp {rules.baseFee.toLocaleString("id-ID")}
                     </li>
                   )}
                 </ul>
@@ -210,8 +208,8 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
 
               {/* Box 3: Alur Reservasi Cepat */}
               <div className="space-y-3 pt-2">
-                <span className="text-xs uppercase tracking-wider text-matcha-mist font-semibold block">
-                  Alur Reservasi Cepat:
+                <span className="text-sm text-matcha-mist font-semibold block">
+                  Cara reservasi
                 </span>
                 <ol className="space-y-3 text-xs text-warm-cream/80">
                   <li className="flex items-start gap-2.5">
@@ -219,7 +217,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       1
                     </span>
                     <div>
-                      <strong className="text-warm-cream block">Simulasi Perhitungan</strong>
+                      <strong className="text-warm-cream block">Hitung biaya</strong>
                       <span>Tentukan tanggal, jam, durasi, dan jumlah peserta.</span>
                     </div>
                   </li>
@@ -228,8 +226,8 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       2
                     </span>
                     <div>
-                      <strong className="text-warm-cream block">Simpan Kode Booking</strong>
-                      <span>Isi identitas Anda untuk mendapatkan tiket booking unik.</span>
+                      <strong className="text-warm-cream block">Simpan kode reservasi</strong>
+                      <span>Isi nama dan nomor kontak untuk mendapat kode reservasi.</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -237,8 +235,8 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       3
                     </span>
                     <div>
-                      <strong className="text-warm-cream block">Konfirmasi Instagram</strong>
-                      <span>Kirimkan kode booking ke DM @rindangteduh_ untuk kunci jadwal.</span>
+                      <strong className="text-warm-cream block">Konfirmasi lewat Instagram</strong>
+                      <span>Kirim kode ke @rindangteduh_ lewat DM untuk mengonfirmasi jadwal.</span>
                     </div>
                   </li>
                 </ol>
@@ -246,7 +244,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
 
               {/* Box 4: Syarat & Ketentuan dari CMS */}
               <div className="pt-4 border-t border-moss/30 space-y-2">
-                <span className="text-[10px] uppercase tracking-wider text-moss font-semibold block">
+                <span className="text-xs text-moss font-semibold block">
                   SYARAT & KETENTUAN (CMS)
                 </span>
                 <ul className="text-xs text-warm-cream/70 space-y-1.5 leading-relaxed">
@@ -260,14 +258,14 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
             {/* RIGHT COLUMN: SIMULATION FORM & BOOKING TICKET */}
             <div className="lg:col-span-7 space-y-8">
               {/* FORMULIR SIMULASI RESERVASI */}
-              <div className="bg-paper p-6 sm:p-8 rounded-2xl border border-[#DDD6C6] shadow-sm space-y-6">
-                <div className="flex items-center justify-between border-b border-[#DDD6C6] pb-4">
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink">
-                    Formulir Simulasi Reservasi
+              <div className="glass-panel p-6 sm:p-8 rounded-[1.5rem] space-y-6">
+                <div className="flex items-center justify-between border-b border-edge pb-4">
+                  <h2 className="text-xl sm:text-2xl font-bold text-ink">
+                    Detail reservasi
                   </h2>
                   {!rules.isBookingOpen && (
                     <span className="px-3 py-1 rounded bg-red-100 text-red-800 text-xs font-bold uppercase tracking-wider">
-                      Reservasi Ditutup
+                      Reservasi ditutup
                     </span>
                   )}
                 </div>
@@ -278,9 +276,9 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                     <div>
                       <label
                         htmlFor="bookingDate"
-                        className="block text-xs uppercase font-semibold tracking-wider text-muted-ink mb-1.5"
+                        className="block text-sm font-medium text-muted-ink mb-1.5"
                       >
-                        Tanggal Kedatangan Acara:
+                        Tanggal acara
                       </label>
                       <input
                         id="bookingDate"
@@ -288,7 +286,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         value={bookingDate}
                         onChange={(e) => setBookingDate(e.target.value)}
                         min={todayStr}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-sm font-medium focus:ring-2 focus:ring-deep-forest focus:border-deep-forest min-h-[44px]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm font-medium focus:ring-2 focus:ring-deep-forest focus:border-deep-forest min-h-[44px]"
                         required
                       />
                     </div>
@@ -296,15 +294,15 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                     <div>
                       <label
                         htmlFor="bookingTime"
-                        className="block text-xs uppercase font-semibold tracking-wider text-muted-ink mb-1.5"
+                        className="block text-sm font-medium text-muted-ink mb-1.5"
                       >
-                        Waktu Mulai Acara:
+                        Jam mulai
                       </label>
                       <select
                         id="bookingTime"
                         value={bookingTime}
                         onChange={(e) => setBookingTime(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-sm font-medium focus:ring-2 focus:ring-deep-forest focus:border-deep-forest min-h-[44px]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm font-medium focus:ring-2 focus:ring-deep-forest focus:border-deep-forest min-h-[44px]"
                       >
                         {rules.availableTimeSlots.map((slot) => (
                           <option key={slot} value={slot}>
@@ -317,8 +315,8 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
 
                   {/* Row 2: Durasi */}
                   <div>
-                    <label className="block text-xs uppercase font-semibold tracking-wider text-muted-ink mb-2">
-                      Pilih Durasi Pemakaian Ruang:
+                    <label className="block text-sm font-medium text-muted-ink mb-2">
+                      Durasi
                     </label>
                     <div className="flex flex-wrap gap-3" role="radiogroup" aria-label="Durasi Reservasi">
                       {rules.availableDurations.map((duration) => {
@@ -333,10 +331,10 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                             className={`px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-all min-h-[44px] flex items-center justify-center ${
                               isSelected
                                 ? "bg-forest-night text-warm-cream border border-forest-night shadow-sm"
-                                : "bg-white text-ink border border-[#DDD6C6] hover:bg-[#EAE5D9]"
+                                : "bg-control text-ink border border-edge hover:bg-recessed"
                             }`}
                           >
-                            {duration} Jam {isSelected ? "(Pilihan)" : ""}
+                            {duration} jam
                           </button>
                         );
                       })}
@@ -347,16 +345,16 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                   <div>
                     <label
                       htmlFor="guestCount"
-                      className="block text-xs uppercase font-semibold tracking-wider text-muted-ink mb-2"
+                      className="block text-sm font-medium text-muted-ink mb-2"
                     >
-                      Jumlah Peserta / Tamu:
+                      Jumlah tamu
                     </label>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={handleDecrement}
                         disabled={guestCount <= 1}
-                        className="w-12 h-11 rounded-lg bg-white border border-[#DDD6C6] text-ink font-bold text-lg flex items-center justify-center hover:bg-[#EAE5D9] disabled:opacity-40 min-h-[44px]"
+                        className="w-12 h-11 rounded-lg bg-control border border-edge text-ink font-bold text-lg flex items-center justify-center hover:bg-recessed disabled:opacity-40 min-h-[44px]"
                         aria-label="Kurangi peserta"
                       >
                         -
@@ -370,7 +368,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                           max={rules.overCapacityMode === "STRICT" ? rules.maxGuests : 200}
                           value={guestCount}
                           onChange={(e) => setGuestCount(Number(e.target.value) || 1)}
-                          className="w-full text-center px-4 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink font-mono font-bold text-base focus:ring-2 focus:ring-deep-forest min-h-[44px]"
+                          className="w-full text-center px-4 py-2.5 rounded-lg bg-control border border-edge text-ink tabular-nums font-bold text-base focus:ring-2 focus:ring-deep-forest min-h-[44px]"
                           required
                         />
                       </div>
@@ -379,7 +377,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="button"
                         onClick={handleIncrement}
                         disabled={isStrictBlocked}
-                        className="w-12 h-11 rounded-lg bg-white border border-[#DDD6C6] text-ink font-bold text-lg flex items-center justify-center hover:bg-[#EAE5D9] disabled:opacity-40 min-h-[44px]"
+                        className="w-12 h-11 rounded-lg bg-control border border-edge text-ink font-bold text-lg flex items-center justify-center hover:bg-recessed disabled:opacity-40 min-h-[44px]"
                         aria-label="Tambah peserta"
                       >
                         +
@@ -432,55 +430,55 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                     )}
                   </div>
 
-                  {/* RINGKASAN ESTIMASI BIAYA (DARK BOX) */}
-                  <div className="p-6 rounded-xl bg-forest-night text-warm-cream border border-canopy space-y-3">
-                    <span className="text-[10px] uppercase tracking-widest text-moss font-semibold block">
-                      RINGKASAN ESTIMASI BIAYA
+                  {/* Rincian biaya (DARK BOX) */}
+                  <div className="glass-panel p-6 rounded-2xl text-warm-cream space-y-3">
+                    <span className="text-xs text-moss font-semibold block">
+                      Rincian biaya
                     </span>
 
-                    <div className="space-y-1.5 text-xs text-warm-cream/90 font-mono">
-                      <div className="flex justify-between">
+                    <div className="space-y-1.5 text-xs text-warm-cream/90 tabular-nums">
+                      <div className="flex justify-between gap-3">
                         <span>
-                          Biaya Peserta ({guestCount} org x Rp{" "}
+                          Tamu ({guestCount} org x Rp{" "}
                           {rules.pricePerPerson.toLocaleString("id-ID")})
                         </span>
                         <span>Rp {priceFromGuests.toLocaleString("id-ID")}</span>
                       </div>
 
-                      <div className="flex justify-between">
+                      <div className="flex justify-between gap-3">
                         <span>
-                          Biaya Durasi ({durationHours} jam x Rp{" "}
+                          Durasi ({durationHours} jam x Rp{" "}
                           {rules.pricePerHour.toLocaleString("id-ID")})
                         </span>
                         <span>Rp {priceFromDuration.toLocaleString("id-ID")}</span>
                       </div>
 
                       {rules.baseFee > 0 && (
-                        <div className="flex justify-between">
-                          <span>Biaya Dasar Booking</span>
+                        <div className="flex justify-between gap-3">
+                          <span>Biaya dasar</span>
                           <span>Rp {rules.baseFee.toLocaleString("id-ID")}</span>
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-canopy flex items-baseline justify-between">
+                    <div className="pt-3 border-t border-canopy flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-xs uppercase tracking-wider text-warm-cream font-bold">
-                        Total Estimasi Biaya:
+                        Perkiraan total
                       </span>
-                      <span className="font-mono text-2xl font-bold text-matcha-mist">
+                      <span className="tabular-nums text-2xl font-bold text-matcha-mist">
                         Rp {totalEstimatedPrice.toLocaleString("id-ID")}
                       </span>
                     </div>
 
                     <p className="text-[11px] text-warm-cream/50 pt-1 tracking-wide">
-                      [ ESTIMASI - BELUM TERMASUK PEMBAYARAN KASIR ]
+                      Rincian ini masih berupa perkiraan biaya.
                     </p>
                   </div>
 
                   {/* SUB-SECTION: DATA PEMESAN */}
-                  <div className="space-y-4 pt-4 border-t border-[#DDD6C6]">
+                  <div className="space-y-4 pt-4 border-t border-edge">
                     <h3 className="text-xs uppercase tracking-wider font-bold text-ink">
-                      Data Pemesan Reservasi:
+                      Data pemesan
                     </h3>
 
                     <div>
@@ -495,7 +493,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="text"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-sm focus:ring-2 focus:ring-deep-forest min-h-[44px]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm focus:ring-2 focus:ring-deep-forest min-h-[44px]"
                         required
                       />
                     </div>
@@ -512,7 +510,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="tel"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-sm font-mono focus:ring-2 focus:ring-deep-forest min-h-[44px]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm tabular-nums focus:ring-2 focus:ring-deep-forest min-h-[44px]"
                         required
                       />
                     </div>
@@ -530,7 +528,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         value={customerNotes}
                         onChange={(e) => setCustomerNotes(e.target.value)}
                         placeholder="Contoh: Perlu colokan listrik tambahan, layout meja U-shape..."
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#DDD6C6] text-ink text-xs focus:ring-2 focus:ring-deep-forest"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-xs focus:ring-2 focus:ring-deep-forest"
                       />
                     </div>
 
@@ -541,12 +539,11 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                           type="checkbox"
                           checked={privacyConsent}
                           onChange={(e) => setPrivacyConsent(e.target.checked)}
-                          className="mt-1 w-4 h-4 rounded text-deep-forest focus:ring-deep-forest"
+                          className="mt-1 w-4 h-4 rounded text-accent focus:ring-deep-forest"
                           required
                         />
                         <span className="text-xs text-muted-ink leading-relaxed">
-                          Saya menyetujui penyimpanan data nama dan kontak untuk keperluan pemrosesan
-                          reservasi Rindang Teduh Warkop sesuai kebijakan privasi dan UU PDP.
+                          Saya setuju Rindang Teduh menyimpan nama dan nomor kontak saya untuk memproses reservasi ini.
                         </span>
                       </label>
                     </div>
@@ -561,39 +558,42 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                   <button
                     type="submit"
                     disabled={isSubmitting || !rules.isBookingOpen || isStrictBlocked}
-                    className="w-full py-4 px-6 rounded-md bg-forest-night text-warm-cream text-xs font-semibold tracking-wider uppercase hover:bg-deep-forest transition-colors disabled:opacity-50 min-h-[44px] flex items-center justify-center gap-2"
+                    className="w-full py-4 px-6 glass-action rounded-full text-warm-cream text-xs font-semibold tracking-wider uppercase disabled:opacity-50 min-h-[44px] flex items-center justify-center gap-2"
                   >
                     <span>
                       {isSubmitting
-                        ? "Menyimpan Pengajuan..."
-                        : "Simpan & Lanjutkan Ke Instagram"}
+                        ? "Menyimpan reservasi…"
+                        : "Simpan dan lanjut ke Instagram"}
                     </span>
                     <Send className="w-4 h-4 text-matcha-mist" aria-hidden="true" />
                   </button>
                 </form>
               </div>
 
-              {/* BUKTI PENGAJUAN RESERVASI (TIKET DIGITAL) */}
+              {/* Bukti pengajuan reservasi */}
               {submittedReservation && (
-                <div className="bg-forest-night text-warm-cream p-6 sm:p-8 rounded-2xl border border-moss/60 shadow-xl space-y-6 animate-in slide-in-from-bottom duration-300">
-                  <div className="flex items-start justify-between border-b border-canopy pb-4">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-widest text-moss font-semibold block">
-                        BUKTI PENGAJUAN RESERVASI (TIKET DIGITAL)
-                      </span>
-                      <span className="text-xs text-warm-cream/70">KODE BOOKING UNIK:</span>
-                      <h3 className="font-mono text-2xl sm:text-3xl font-bold text-matcha-mist mt-1">
-                        {submittedReservation.bookingCode}
-                      </h3>
+                <div className="glass-panel text-warm-cream p-6 sm:p-8 rounded-[1.5rem] space-y-6 motion-pop">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-canopy pb-4">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <BrandLogo className="size-11" alt="Rindang Teduh Warkop" />
+                      <div>
+                        <span className="text-xs text-moss font-semibold block">
+                          Bukti pengajuan reservasi
+                        </span>
+                        <span className="text-xs text-warm-cream/70">Kode reservasi</span>
+                        <h3 className="tabular-nums text-2xl sm:text-3xl font-bold text-matcha-mist mt-1">
+                          {submittedReservation.bookingCode}
+                        </h3>
+                      </div>
                     </div>
 
                     <span className="px-3 py-1 rounded bg-amber-900/60 text-amber-200 border border-amber-700/60 text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" />
-                      PENDING REVIEW
+                      Menunggu konfirmasi
                     </span>
                   </div>
 
-                  <ul className="text-xs sm:text-sm text-warm-cream/90 space-y-2 font-mono">
+                  <ul className="text-xs sm:text-sm text-warm-cream/90 space-y-2 tabular-nums">
                     <li>• Nama Pemesan : {submittedReservation.customerName}</li>
                     <li>
                       • Jadwal Acara : {submittedReservation.bookingDate} (
@@ -619,12 +619,12 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       {copiedText ? (
                         <>
                           <Check className="w-4 h-4 text-green-400" />
-                          <span>Teks Berhasil Disalin!</span>
+                          <span>Teks sudah disalin</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-4 h-4 text-matcha-mist" />
-                          <span>Salin Teks Konfirmasi</span>
+                          <span>Salin pesan konfirmasi</span>
                         </>
                       )}
                     </button>
@@ -633,9 +633,9 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       href={instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-deep-forest border border-moss/80 text-warm-cream hover:bg-moss hover:text-forest-night text-xs font-semibold tracking-wider uppercase transition-colors min-h-[44px]"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-deep-forest border border-moss/80 text-warm-cream hover:bg-[#335943] text-xs font-semibold tracking-wider uppercase transition-colors min-h-[44px]"
                     >
-                      <span>Buka DM Instagram @rindangteduh_</span>
+                      <span>Buka DM Instagram</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </div>

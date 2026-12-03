@@ -1,5 +1,4 @@
 import React from "react";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MenuClient } from "./MenuClient";
 import { getCategories, getMenuItems } from "@/lib/db";
@@ -20,11 +19,8 @@ export default async function MenuPage() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-forest-night text-warm-cream">
-      <Navbar />
-      <main className="flex-1">
-        <MenuClient initialCategories={categories} initialItems={items} />
-      </main>
+    <div className="glass-page min-h-screen flex flex-col text-warm-cream">
+      <MenuClient initialCategories={categories} initialItems={items} />
       <Footer />
     </div>
   );
